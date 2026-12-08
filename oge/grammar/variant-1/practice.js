@@ -1,22 +1,22 @@
 const tasks = [
   ['GO', 'It was a great day yesterday. My friends and I', 'to see a performance at the Bolshoi Theatre.', ['went'],
-    'Yesterday указывает на завершённое действие в прошлом. GO — неправильный глагол: в Past Simple его форма went.'],
+    'Yesterday указывает на завершённое действие в прошлом. Вспомни вторую форму неправильного глагола GO.'],
   ['FAMOUS', 'You certainly know that the Bolshoi Theatre is the', 'theatre in Russia and probably in the world.', ['most famous'],
-    'Театр выделяют среди всех, поэтому нужна превосходная степень. The уже есть перед пропуском. Впиши most famous.'],
+    'Театр выделяют среди всех, поэтому нужна превосходная степень. The уже есть перед пропуском. Вспомни, как строится превосходная степень у длинных прилагательных.'],
   ['KNOW', 'But not everyone', 'the history of the Bolshoi Theatre.', ['knows'],
-    'Это факт о настоящем. Everyone согласуется с глаголом в единственном числе, поэтому в Present Simple к know добавляется -s. Not относится к everyone.'],
+    'Это факт о настоящем. Everyone согласуется с глаголом в единственном числе. Проверь окончание глагола в Present Simple.'],
   ['BEGIN', 'According to historical documents, it', 'in March 1776 when Prince Pyotr Urusov was granted Royal permission to build a public theatre in Moscow.', ['began'],
-    'In March 1776 — указание на конкретное время в прошлом. Нужен Past Simple. Формы глагола: begin → began → begun.'],
+    'In March 1776 указывает на конкретное время в прошлом. Вспомни вторую форму неправильного глагола BEGIN.'],
   ['NOT MIND', 'Catherine II, Empress of Russia, was fond of arts. She', 'having a new theatre in her country.', ['did not mind', "didn't mind"],
-    'Was задаёт прошедшее время. Отрицание в Past Simple строится с did not или didn’t, после которых mind остаётся в начальной форме.'],
+    'Was задаёт прошедшее время. Для отрицания понадобятся вспомогательный глагол, отрицание и начальная форма MIND.'],
   ['BE', 'The original building of the theatre had a hall with almost 1,000 seats, a stage and an orchestra pit. Directly over the stage there', 'boxes where the most noble fans of the theatre had their seats.', ['were'],
-    'В конструкции there + be смотри на существительное после глагола. Boxes — множественное число, а had задаёт прошедшее время. Поэтому were.'],
+    'В конструкции there + be смотри на существительное после глагола. Boxes стоит во множественном числе, а had задаёт прошедшее время.'],
   ['IT', 'The theatre has changed several times during', 'history.', ['its'],
-    'Перед history нужна притяжательная форма со значением «его»: its. It’s с апострофом означает it is или it has.'],
+    'Перед history нужна притяжательная форма со значением «его». Проверь, нужен ли в такой форме апостроф.'],
   ['DESIGN', 'The building we can see today opened in 1825. It', 'by architect Andrei Mikhailov who was also the architect of the Maly Theatre.', ['was designed'],
-    'Здание спроектировал архитектор, а подлежащее — само здание. Нужен Past Simple Passive: was + designed.'],
+    'Подлежащее обозначает здание, а действие выполнил архитектор. Вспомни формулу страдательного залога в Past Simple.'],
   ['HAVE', 'Since that time, the building has been rebuilt and renovated several times. Now it looks beautiful from the inside and outside. If I', 'the opportunity to go there more often, I would do it every week.', ['had'],
-    'I would do показывает воображаемую ситуацию. Во втором условном предложении после if употребляется Past Simple: if I had.']
+    'I would do показывает воображаемую ситуацию. Вспомни, какое время нужно после if во втором условном предложении.']
 ];
 
 function make(tag, text = '', className = '') {
@@ -42,6 +42,8 @@ const progress = document.querySelector('#progress');
 const firstScore = document.querySelector('#first-score');
 const attempts = new Map();
 const solved = new Set();
+const firstMistakes = new Map();
+const repeatedMistakes = new Map();
 
 function updateProgress() {
   progress.textContent = 'Верно после проверки: ' + solved.size + ' из ' + tasks.length + '.';
@@ -80,9 +82,14 @@ const checkers = tasks.map(([stem, before, after, answers, explanation], index) 
     }
     const correct = matches(input.value, answers);
     if (!attempts.has(index)) attempts.set(index, correct);
+    if (!correct && !repeatedMistakes.has(index)) {
+      const current = clean(input.value).replace(/[\s']/g, '');
+      if (!firstMistakes.has(index)) firstMistakes.set(index, current);
+      else if (firstMistakes.get(index) !== current) repeatedMistakes.set(index, input.value.trim().replace(/\s+/g, ' ').slice(0, 60));
+    }
     input.setAttribute('aria-invalid', String(!correct));
     message.className = 'feedback ' + (correct ? 'success' : 'error');
-    message.textContent = (correct ? '✓ Верно. ' : 'Попробуй ещё раз. ') + explanation;
+    message.textContent = correct ? '✓ Верно.' : 'Попробуй ещё раз. ' + explanation;
     if (correct) {
       solved.add(index);
       input.readOnly = true;
@@ -114,3 +121,61 @@ document.querySelector('#copy-link').addEventListener('click', async () => {
   }
 });
 updateProgress();
+
+const reportForm = document.querySelector('#report-form');
+const studentName = document.querySelector('#student-name');
+const reportStatus = document.querySelector('#report-status');
+try {
+  const previous = JSON.parse(localStorage.getItem('home:name'));
+  if (typeof previous === 'string') studentName.value = previous;
+} catch {}
+reportForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = reportForm.querySelector('button');
+  if (button.disabled) return;
+  const name = studentName.value.trim();
+  if (name.length < 2) {
+    reportStatus.textContent = 'Напиши имя и фамилию.';
+    studentName.focus();
+    return;
+  }
+  if (attempts.size < tasks.length) {
+    reportStatus.textContent = 'Проверь ответы во всех девяти заданиях.';
+    return;
+  }
+  const score = solved.size;
+  const query = new URLSearchParams({
+    a: 'home-done',
+    l: 'oge-grammar-variant-1',
+    n: name,
+    s: score,
+    m: tasks.length,
+    f: attempts.size,
+    d: tasks.map((_, index) => Number(solved.has(index))).join(''),
+    e: [...repeatedMistakes].map(([index, value]) =>
+      'ОГЭ №' + (index + 20) + ' · ' + tasks[index][0] + ': ✗ ' + value).join('\n') || '-'
+  });
+  button.disabled = true;
+  reportStatus.className = 'feedback';
+  reportStatus.textContent = 'Отправляю…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch('https://functions.yandexcloud.net/d4e6a8hb8dpme19oj6i2?' + query, {
+      cache: 'no-store', signal: controller.signal
+    });
+    if (!response.ok) throw new Error('Report request failed');
+    const result = await response.json();
+    if (result?.ok === false || result?.error) throw new Error('Report rejected');
+    try { localStorage.setItem('home:name', JSON.stringify(name)); } catch {}
+    studentName.readOnly = true;
+    reportStatus.className = 'feedback success';
+    reportStatus.textContent = 'Отправлено: ' + score + ' из ' + tasks.length + '.';
+  } catch {
+    reportStatus.className = 'feedback error';
+    reportStatus.textContent = 'Не удалось подтвердить отправку. Попробуй ещё раз.';
+    button.disabled = false;
+  } finally {
+    clearTimeout(timeout);
+  }
+});
