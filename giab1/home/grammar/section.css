@@ -1,0 +1,28 @@
+.section-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 24px;
+}
+.section-nav a, .practice-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.section-nav a {
+  border: 1px solid #ffffff85;
+}
+.section-nav a[aria-current="page"], .practice-link {
+  background: var(--yellow);
+  color: var(--ink);
+}
+#grammar-units h3 {
+  margin: 0 0 .4em;
+}
+#class-materials {
+  margin-top: 24px;
+}
