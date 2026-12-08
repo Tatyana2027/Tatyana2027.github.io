@@ -1,0 +1,10 @@
+.practice-part { scroll-margin-top: 1rem; margin-block: 1rem; }
+.practice-part > summary { font-size: 1.2rem; }
+.practice-part h3 { margin-top: .3em; }
+.practice-part audio { width: 100%; }
+.practice-part input, .practice-part select, .practice-part textarea { font: inherit; }
+.practice-part select { display: block; min-height: 44px; margin: .4rem 0; max-width: 100%; }
+.practice-part .reading-copy p { margin-block: .6rem; }
+.practice-part .checklist label { display: flex; align-items: flex-start; gap: .45rem; margin-block: .45rem; }
+.practice-part .checklist input { flex: 0 0 20px; margin: .1rem 0; }
+#stage { padding-top: 24px; }
