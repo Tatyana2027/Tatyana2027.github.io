@@ -8,3 +8,7 @@
 .practice-part .checklist label { display: flex; align-items: flex-start; gap: .45rem; margin-block: .45rem; }
 .practice-part .checklist input { flex: 0 0 20px; margin: .1rem 0; }
 #stage { padding-top: 24px; }
+#submit-result { scroll-margin-top: 1rem; }
+#submit-form { margin-top: .75rem; }
+.writing-feedback:empty { display: none; }
+.checklist textarea + p { margin-block: .2rem .75rem; }

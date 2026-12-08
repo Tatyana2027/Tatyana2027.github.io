@@ -6,9 +6,9 @@
 <title>Unit 4 · Подготовка к тесту · B1</title>
 <link rel="stylesheet" href="../../../../gia-home/lesson.css?v=6">
 <link rel="stylesheet" href="../section.css">
-<link rel="stylesheet" href="practice.css">
-<script src="tasks.js" defer></script>
-<script src="practice.js" defer></script>
+<link rel="stylesheet" href="practice.css?v=2">
+<script src="tasks.js?v=2" defer></script>
+<script src="practice.js?v=2" defer></script>
 </head>
 <body>
 <main id="stage">
@@ -18,11 +18,22 @@
   <p class="lead">Подготовка к тесту · Get Involved! B1</p>
   <nav class="section-nav" aria-label="Части тренировки">
     <a href="#vocabulary">Vocabulary</a><a href="#grammar">Grammar</a><a href="#reading">Reading</a>
-    <a href="#listening">Listening</a><a href="#speaking">Speaking</a><a href="#writing">Writing</a>
+    <a href="#listening">Listening</a><a href="#speaking">Speaking</a><a href="#writing">Writing</a><a href="#submit-result">Отправить</a>
   </nav>
   <p>Проверь ответ сразу после задания. Если ошибёшься, прочитай объяснение и попробуй снова.</p>
   <p id="progress" role="status"></p>
   <div id="practice"></div>
+  <section id="submit-result" class="sheet" aria-labelledby="submit-title">
+    <h2 id="submit-title">Отправить результат</h2>
+    <p id="submit-summary"></p>
+    <p>В Oxy уйдут имя, результат с первой попытки и число проверенных заданий. Письмо можно скопировать отдельно в разделе Writing.</p>
+    <form id="submit-form">
+      <label for="student-name">Имя и фамилия</label>
+      <input id="student-name" name="name" autocomplete="name" required minlength="2" maxlength="80">
+      <button class="primary" type="submit">Отправить результат в Oxy</button>
+    </form>
+    <p id="submit-status" class="feedback" role="status"></p>
+  </section>
   <noscript>Включи JavaScript для автоматической проверки.</noscript>
 </section>
 </main>
