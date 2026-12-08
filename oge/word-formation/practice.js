@@ -1,0 +1,92 @@
+const tasks = [
+  ['SLEEP', 'There are lots of products that help us fight bad moods and depression. If you feel down and ___, just get a bar of dark chocolate from the fridge.', 'sleepy',
+    'Нужно прилагательное. Здесь feel описывает состояние человека. После него уже есть down («унылый»), а and соединяет два описания одного и того же человека. Образуй от SLEEP слово, которым можно описать состояние, когда хочется спать.'],
+  ['CHEER', 'Chocolate will improve your mood and you’ll feel ___ and happy again.', 'cheerful',
+    'Нужно прилагательное. После feel пропущенное слово отвечает на вопрос «каким себя почувствуешь?». Союз and ставит его в один ряд с прилагательным happy. По смыслу шоколад поднимает настроение, поэтому ищи форму CHEER со значением «весёлый, бодрый».'],
+  ['INFORM', 'This ___ is often used in chocolate adverts.', 'information',
+    'Нужно существительное. Указательное this стоит перед словом, которое называет то, что используют в рекламе. Сочетание this и пропущенного слова — подлежащее для is used. Образуй от INFORM название сведений. В английском это неисчисляемое существительное, поэтому окончание множественного числа не требуется.'],
+  ['HARM', 'Unfortunately, we can’t use this method too often. The positive effect does not last long. Meanwhile chocolate is not ___ food.', 'harmless',
+    'Нужно прилагательное. Пропуск стоит перед существительным food и отвечает на вопрос «какая еда?». Проверь смысл вместе с not: автор говорит, что шоколад не является едой, которая не причиняет вреда. Значит, само прилагательное от HARM должно передавать отсутствие вреда.'],
+  ['APPEAR', 'It contains fat and sugar which can make you overweight. Some people may also be allergic to chocolate and it can affect their ___, causing skin problems.', 'appearance',
+    'Нужно существительное. После affect («влиять на») стоит дополнение, а their («их») обозначает принадлежность. Пропущенное слово должно назвать то, на что влияют проблемы с кожей. Образуй от APPEAR название того, как человек выглядит.'],
+  ['ABSOLUTE', 'The alternative and ___ safe method to fight depression is doing sport. It can be recommended to everyone!', 'absolutely',
+    'Нужно наречие. Существительное method уже описывает прилагательное safe. Пропущенное слово уточняет степень безопасности и отвечает на вопрос «насколько безопасный?». Образуй от ABSOLUTE наречие, которое усиливает safe.']
+];
+
+function make(tag, text = '', className = '') {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = className;
+  return element;
+}
+
+const exercise = document.querySelector('#exercise');
+const progress = document.querySelector('#progress');
+let correct = 0;
+let finished = 0;
+function paint() {
+  progress.textContent = 'Верно: ' + correct + ' из ' + tasks.length +
+    '. Завершено: ' + finished + ' из ' + tasks.length + '.';
+  document.querySelector('#check-all').disabled = finished === tasks.length;
+}
+
+const checkers = tasks.map(([stem, sentence, answer, explanation], index) => {
+  const number = index + 29;
+  const form = make('form', '', 'sheet exercise');
+  const prompt = make('p', sentence);
+  prompt.lang = 'en';
+  const label = make('label', number + ' · ' + stem);
+  label.lang = 'en';
+  const input = make('input');
+  input.id = 'answer-' + number;
+  input.lang = 'en';
+  input.autocomplete = 'off';
+  input.autocapitalize = 'none';
+  input.spellcheck = false;
+  label.htmlFor = input.id;
+  const button = make('button', 'Проверить № ' + number, 'primary');
+  button.type = 'submit';
+  const feedback = make('p', '', 'feedback');
+  feedback.id = 'feedback-' + number;
+  feedback.setAttribute('role', 'status');
+  input.setAttribute('aria-describedby', feedback.id);
+
+  let triedOnce = false;
+  function check() {
+    if (button.disabled) return;
+    const value = input.value.trim().toLowerCase();
+    if (!value) {
+      feedback.className = 'feedback error';
+      feedback.textContent = 'Впиши ответ.';
+      return;
+    }
+    const right = value === answer;
+    feedback.className = 'feedback ' + (right ? 'success' : 'error');
+    input.setAttribute('aria-invalid', String(!right));
+    button.disabled = true;
+
+    if (right || triedOnce) {
+      input.readOnly = true;
+      finished++;
+      if (right) correct++;
+      feedback.textContent = right ? '✓ Верно.' : 'Во второй попытке снова ошибка. ' + explanation;
+      paint();
+    } else {
+      triedOnce = true;
+      button.textContent = 'Проверить вторую попытку № ' + number;
+      feedback.textContent = explanation + ' Исправь ответ и попробуй ещё раз.';
+    }
+  }
+
+  input.addEventListener('input', () => {
+    input.removeAttribute('aria-invalid');
+    if (!input.readOnly) button.disabled = false;
+  });
+  form.addEventListener('submit', event => { event.preventDefault(); check(); });
+  form.append(prompt, label, input, button, feedback);
+  exercise.append(form);
+  return check;
+});
+
+document.querySelector('#check-all').addEventListener('click', () => checkers.forEach(check => check()));
+paint();
