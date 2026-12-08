@@ -14,7 +14,7 @@
 #first-score { min-height: 1.6em }
 .homework { margin-top: .75rem }
 </style>
-<script src="practice.js" defer></script>
+<script src="practice.js?v=2" defer></script>
 </head>
 <body>
 <main id="stage">
@@ -29,6 +29,14 @@
     <button id="check-all" class="primary" type="button">Проверить все ответы</button>
     <p id="progress" role="status"></p>
     <p id="first-score"></p>
+    <form id="report-form" class="sheet">
+      <h2>Отправить результат учителю</h2>
+      <p>В отчёт попадут балл и задания, где ты ошибся повторно.</p>
+      <label for="student-name">Имя и фамилия</label>
+      <input id="student-name" required minlength="2" maxlength="80" autocomplete="name">
+      <button type="submit" class="primary">Отправить результат в Oxy</button>
+      <p id="report-status" class="feedback" role="status"></p>
+    </form>
     <p class="source-note">Текст и ключи — демоверсия ОГЭ по английскому языку 2027 года, письменная часть, задания 20–28. © 2027 Федеральная служба по надзору в сфере образования и науки. <a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory">Материалы ФИПИ</a></p>
     <noscript>Включи JavaScript для автоматической проверки.</noscript>
   </section>
