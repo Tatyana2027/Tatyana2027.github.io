@@ -84,7 +84,7 @@ const unit4Practice = [
     ]}
   ]},
   {id:'listening', title:'Listening · An engineering tour', blocks:[
-    {title:'A solar ferry', note:'Сначала послушай целиком. Затем заполни заметки и проверь детали. Аудио озвучивается браузером.', audio:[
+    {title:'A solar ferry', note:'Сначала послушай целиком. Затем заполни заметки и проверь детали. Можно прослушать запись несколько раз.', audio:[
       'Welcome to the Riverside Engineering Centre. Today I am going to show you a small ferry that runs on solar energy. The first public trip took place in June, twenty twenty-two. The boat has twelve solar panels on its roof and can carry up to eight passengers.',
       'The first ferry was too heavy, so the engineers replaced its wooden seats with lighter ones. Before the new ferry carried any passengers, the team tested it on the river for six weeks. On a sunny day the ferry can work for about five hours before it needs to recharge. Unfortunately, it cannot run all day in cloudy weather.',
       'In the workshop next door, you can watch a model of the ferry cross a tank. You can also try changing the angle of a small solar panel, to see how it affects the speed of the model. The activity is free, but please book a place at reception. The next session starts at half past two.'
