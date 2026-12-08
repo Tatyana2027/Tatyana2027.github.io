@@ -199,6 +199,8 @@ function copyButton(url, feedback, label='🔗 Скопировать ссылк
 function showCatalog() {
   const catalog=el('section','','catalog');
   catalog.append(el('h1',title),el('p','Домашние уроки · выбери раздел','lead'));
+  const sections=document.querySelector('#course-sections');
+  if(sections)catalog.append(sections.content.cloneNode(true));
   if (request && !entry)catalog.append(el('p','Урок по этой ссылке не найден.'));
   for (const group of groups) {
     const box=el('details');box.id=group.id;box.open=location.hash==='#'+group.id;

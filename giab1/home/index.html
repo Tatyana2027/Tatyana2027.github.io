@@ -6,8 +6,9 @@
 <title>Домашние уроки · Get Involved! B1</title>
 <link rel="stylesheet" href="../../gia-home/lesson.css?v=6">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="grammar/section.css">
 <script src="course.js?v=6" defer></script>
-<script src="../../gia-home/course-app.js?v=6" defer></script>
+<script src="../../gia-home/course-app.js?v=7" defer></script>
 </head>
 <body>
 <header class="top">
@@ -15,6 +16,12 @@
   <nav id="steps" aria-label="Шаги урока"></nav>
 </header>
 <main id="stage"></main>
+<template id="course-sections">
+  <nav class="section-nav" aria-label="Разделы B1">
+    <a href="./" aria-current="page">Уроки дома</a>
+    <a href="grammar/">Грамматика и материалы</a>
+  </nav>
+</template>
 <footer class="navigation" hidden>
   <button id="previous">← Назад</button><span id="position"></span><button id="next" class="primary">Дальше →</button>
 </footer>
