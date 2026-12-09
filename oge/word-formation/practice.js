@@ -1,4 +1,4 @@
-const tasks = [
+const pilotTasks = [
   ['SLEEP', 'There are lots of products that help us fight bad moods and depression. If you feel down and ___, just get a bar of dark chocolate from the fridge.', 'sleepy',
     'Нужно прилагательное. Здесь feel описывает состояние человека. После него уже есть down («унылый»), а and соединяет два описания одного и того же человека. Образуй от SLEEP слово, которым можно описать состояние, когда хочется спать.'],
   ['CHEER', 'Chocolate will improve your mood and you’ll feel ___ and happy again.', 'cheerful',
@@ -34,89 +34,111 @@ function isNearSpelling(value, answer) {
 }
 
 function mistakeHint(stem, value, answer, explanation) {
-  const { otherForms } = spelling[stem];
+  const otherForms = spelling[stem]?.otherForms ?? [];
   const knownTypo = stem === 'CHEER' && /^cheerful{2,}$/.test(value);
-  if (knownTypo || (value !== stem.toLowerCase() && !otherForms.includes(value) && isNearSpelling(value, answer))) {
+  const near = [answer].flat().some(key =>
+    value !== key + 's' && key !== value + 's' && isNearSpelling(value, key));
+  if (knownTypo || (value !== stem.toLowerCase() && !otherForms.includes(value) && near)) {
     return 'Ошибка в написании. Проверь слово.';
   }
   return explanation;
 }
 
-function make(tag, text = '', className = '') {
-  const element = document.createElement(tag);
-  element.textContent = text;
-  element.className = className;
-  return element;
+const isBankPage = document.body.hasAttribute('data-bank');
+const variantNumber = Number(new URLSearchParams(location.search).get('variant'));
+const bankVariant = isBankPage && Number.isInteger(variantNumber)
+  ? wordFormationVariants[variantNumber - 1] : undefined;
+
+if (isBankPage && !bankVariant) {
+  document.querySelector('#bank-title').textContent = 'Выбери вариант в каталоге.';
+  document.querySelector('#variant-content').hidden = true;
+} else {
+  if (bankVariant) {
+    document.title = 'ОГЭ · Word Formation · Вариант банка ' + variantNumber;
+    document.querySelector('#bank-title').textContent =
+      'Вариант банка ' + variantNumber + ' · ' + bankVariant[0] + ' · задания 29–34';
+    document.querySelector('#variant-source').href = 'https://en-oge.sdamgia.ru/problem?id=' + bankVariant[1];
+  }
+  startPractice(bankVariant ? bankVariant[2] : pilotTasks);
 }
 
-const exercise = document.querySelector('#exercise');
-const progress = document.querySelector('#progress');
-let correct = 0;
-let finished = 0;
-function paint() {
-  progress.textContent = 'Верно: ' + correct + ' из ' + tasks.length +
-    '. Завершено: ' + finished + ' из ' + tasks.length + '.';
-  document.querySelector('#check-all').disabled = finished === tasks.length;
-}
-
-const checkers = tasks.map(([stem, sentence, answer, explanation], index) => {
-  const number = index + 29;
-  const form = make('form', '', 'sheet exercise');
-  const prompt = make('p', sentence);
-  prompt.lang = 'en';
-  const label = make('label', number + ' · ' + stem);
-  label.lang = 'en';
-  const input = make('input');
-  input.id = 'answer-' + number;
-  input.lang = 'en';
-  input.autocomplete = 'off';
-  input.autocapitalize = 'none';
-  input.spellcheck = false;
-  label.htmlFor = input.id;
-  const button = make('button', 'Проверить № ' + number, 'primary');
-  button.type = 'submit';
-  const feedback = make('p', '', 'feedback');
-  feedback.id = 'feedback-' + number;
-  feedback.setAttribute('role', 'status');
-  input.setAttribute('aria-describedby', feedback.id);
-
-  let triedOnce = false;
-  function check() {
-    if (button.disabled) return;
-    const value = input.value.trim().toLowerCase();
-    if (!value) {
-      feedback.className = 'feedback error';
-      feedback.textContent = 'Впиши ответ.';
-      return;
-    }
-    const right = value === answer;
-    const hint = right ? '' : mistakeHint(stem, value, answer, explanation);
-    feedback.className = 'feedback ' + (right ? 'success' : 'error');
-    input.setAttribute('aria-invalid', String(!right));
-    button.disabled = true;
-
-    if (right || triedOnce) {
-      input.readOnly = true;
-      finished++;
-      if (right) correct++;
-      feedback.textContent = right ? '✓ Верно.' : 'Во второй попытке снова ошибка. ' + hint;
-      paint();
-    } else {
-      triedOnce = true;
-      button.textContent = 'Проверить вторую попытку № ' + number;
-      feedback.textContent = hint + ' Исправь ответ и попробуй ещё раз.';
-    }
+function startPractice(tasks) {
+  function make(tag, text = '', className = '') {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    element.className = className;
+    return element;
   }
 
-  input.addEventListener('input', () => {
-    input.removeAttribute('aria-invalid');
-    if (!input.readOnly) button.disabled = false;
-  });
-  form.addEventListener('submit', event => { event.preventDefault(); check(); });
-  form.append(prompt, label, input, button, feedback);
-  exercise.append(form);
-  return check;
-});
+  const exercise = document.querySelector('#exercise');
+  const progress = document.querySelector('#progress');
+  let correct = 0;
+  let finished = 0;
+  function paint() {
+    progress.textContent = 'Верно: ' + correct + ' из ' + tasks.length +
+      '. Завершено: ' + finished + ' из ' + tasks.length + '.';
+    document.querySelector('#check-all').disabled = finished === tasks.length;
+  }
 
-document.querySelector('#check-all').addEventListener('click', () => checkers.forEach(check => check()));
-paint();
+  const checkers = tasks.map(([stem, sentence, answer, explanation], index) => {
+    const number = index + 29;
+    const form = make('form', '', 'sheet exercise');
+    const prompt = make('p', sentence);
+    prompt.lang = 'en';
+    const label = make('label', number + ' · ' + stem);
+    label.lang = 'en';
+    const input = make('input');
+    input.id = 'answer-' + number;
+    input.lang = 'en';
+    input.autocomplete = 'off';
+    input.autocapitalize = 'none';
+    input.spellcheck = false;
+    label.htmlFor = input.id;
+    const button = make('button', 'Проверить № ' + number, 'primary');
+    button.type = 'submit';
+    const feedback = make('p', '', 'feedback');
+    feedback.id = 'feedback-' + number;
+    feedback.setAttribute('role', 'status');
+    input.setAttribute('aria-describedby', feedback.id);
+
+    let triedOnce = false;
+    function check() {
+      if (button.disabled) return;
+      const value = input.value.trim().toLowerCase();
+      if (!value) {
+        feedback.className = 'feedback error';
+        feedback.textContent = 'Впиши ответ.';
+        return;
+      }
+      const right = [answer].flat().includes(value);
+      const hint = right ? '' : mistakeHint(stem, value, answer, explanation);
+      feedback.className = 'feedback ' + (right ? 'success' : 'error');
+      input.setAttribute('aria-invalid', String(!right));
+      button.disabled = true;
+
+      if (right || triedOnce) {
+        input.readOnly = true;
+        finished++;
+        if (right) correct++;
+        feedback.textContent = right ? '✓ Верно.' : 'Во второй попытке снова ошибка. ' + hint;
+        paint();
+      } else {
+        triedOnce = true;
+        button.textContent = 'Проверить вторую попытку № ' + number;
+        feedback.textContent = hint + ' Исправь ответ и попробуй ещё раз.';
+      }
+    }
+
+    input.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
+      if (!input.readOnly) button.disabled = false;
+    });
+    form.addEventListener('submit', event => { event.preventDefault(); check(); });
+    form.append(prompt, label, input, button, feedback);
+    exercise.append(form);
+    return check;
+  });
+
+  document.querySelector('#check-all').addEventListener('click', () => checkers.forEach(check => check()));
+  paint();
+}
