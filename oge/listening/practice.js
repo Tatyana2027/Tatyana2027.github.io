@@ -1,4 +1,4 @@
-const tasks = [
+const demoTasks = [
   ['Current job', ['librarian'],
     'Нужна профессия, которой человек занимается сейчас. Прислушайся к объяснению, почему собеседник вышел из библиотеки.'],
   ['Number of jobs he/she has done', ['twelve'],
@@ -13,6 +13,17 @@ const tasks = [
     'Запиши занятие, которым собеседник занимается регулярно. Обрати внимание на разницу между тем, что он хотел бы делать, и тем, что делает почти каждый вечер.']
 ];
 
+const variantTwo = document.body.dataset.listeningVariant === '2';
+const tasks = variantTwo ? [
+  ['Pet', ['dog'], 'Вспомни, какое домашнее животное есть у собеседника.'],
+  ['Dream job', ['pilot'], 'Услышь, о какой профессии мечтает собеседник.'],
+  ['Number of hours spent online per week', ['fifteen'], 'Нужно число часов за неделю. Запиши его буквами по-английски.'],
+  ['The foreign language he/she speaks', ['russian'], 'Запиши название иностранного языка, на котором говорит собеседник.'],
+  ['Favourite food', ['fish'], 'Услышь, какую еду собеседник называет любимой.'],
+  ['Regular sports activity', ['skateboarding'], 'Услышь, каким видом спорта собеседник занимается регулярно.']
+] : demoTasks;
+const numberItem = variantTwo ? 8 : 7;
+
 function isNearSpelling(value, answer) {
   if (!/^[a-z]+$/.test(value) || Math.abs(value.length - answer.length) > 1) return false;
   const [short, long] = value.length <= answer.length ? [value, answer] : [answer, value];
@@ -25,7 +36,7 @@ function isNearSpelling(value, answer) {
 }
 
 function mistakeHint(number, value, answers, explanation) {
-  if (number === 7 && /^\d+$/.test(value)) {
+  if (number === numberItem && /^\d+$/.test(value)) {
     return 'Число нужно записать буквами по-английски.';
   }
   if (/^(a|an|the)\s+/.test(value)) {
