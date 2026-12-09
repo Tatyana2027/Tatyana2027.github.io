@@ -13,6 +13,48 @@ const tasks = [
     'Нужно наречие. Существительное method уже описывает прилагательное safe. Пропущенное слово уточняет степень безопасности и отвечает на вопрос «насколько безопасный?». Образуй от ABSOLUTE наречие, которое усиливает safe.']
 ];
 
+const spelling = {
+  SLEEP: { ending: '-y', otherForms: ['sleeps', 'slept', 'sleeping', 'sleeper'] },
+  CHEER: { ending: '-ful', otherForms: ['cheered', 'cheering', 'cheers', 'cheerfully', 'cheerless', 'cheerfulness'] },
+  INFORM: { ending: '-ation', otherForms: ['informed', 'informing', 'informs', 'informal', 'informative'] },
+  HARM: { ending: '-less', otherForms: ['harms', 'harmed', 'harming', 'harmful', 'harmlessly', 'harmlessness'] },
+  APPEAR: { ending: '-ance', otherForms: ['appears', 'appeared', 'appearing', 'apparent', 'apparently', 'disappear'] },
+  ABSOLUTE: { ending: '-ly', otherForms: ['absolutes', 'absolutism'] }
+};
+
+function isNearSpelling(value, answer) {
+  if (!/^[a-z]+$/.test(value) || Math.abs(value.length - answer.length) > 1) return false;
+  const [short, long] = value.length <= answer.length ? [value, answer] : [answer, value];
+  let at = 0;
+  while (at < short.length && short[at] === long[at]) at++;
+  if (short.length < long.length) return short.slice(at) === long.slice(at + 1);
+  return short.slice(at + 1) === long.slice(at + 1) ||
+    (short[at] === long[at + 1] && short[at + 1] === long[at] &&
+      short.slice(at + 2) === long.slice(at + 2));
+}
+
+function mistakeHint(stem, value, answer, explanation) {
+  const { ending, otherForms } = spelling[stem];
+  if (stem === 'CHEER' && /^cheerful{2,}$/.test(value)) {
+    return 'Прилагательное выбрано верно. Проверь написание суффикса: в -ful только одна буква l.';
+  }
+  if (stem === 'INFORM' && value === 'informations') {
+    return 'Существительное выбрано верно. Оно неисчисляемое, поэтому проверь, нужно ли здесь окончание множественного числа.';
+  }
+  if (value === stem.toLowerCase() || otherForms.includes(value) || !isNearSpelling(value, answer)) {
+    return explanation;
+  }
+  const suffix = ending.slice(1);
+  const base = answer.slice(0, -suffix.length);
+  if (value.startsWith(base)) {
+    return 'Похоже, форма выбрана верно. Проверь написание суффикса ' + ending + '.';
+  }
+  if (value.endsWith(suffix)) {
+    return 'Похоже, суффикс выбран верно. Проверь порядок и количество букв перед ним.';
+  }
+  return 'Похоже, ты выбрал нужную форму. Проверь написание: нет ли пропущенной, лишней или переставленной буквы.';
+}
+
 function make(tag, text = '', className = '') {
   const element = document.createElement(tag);
   element.textContent = text;
@@ -61,6 +103,7 @@ const checkers = tasks.map(([stem, sentence, answer, explanation], index) => {
       return;
     }
     const right = value === answer;
+    const hint = right ? '' : mistakeHint(stem, value, answer, explanation);
     feedback.className = 'feedback ' + (right ? 'success' : 'error');
     input.setAttribute('aria-invalid', String(!right));
     button.disabled = true;
@@ -69,12 +112,12 @@ const checkers = tasks.map(([stem, sentence, answer, explanation], index) => {
       input.readOnly = true;
       finished++;
       if (right) correct++;
-      feedback.textContent = right ? '✓ Верно.' : 'Во второй попытке снова ошибка. ' + explanation;
+      feedback.textContent = right ? '✓ Верно.' : 'Во второй попытке снова ошибка. ' + hint;
       paint();
     } else {
       triedOnce = true;
       button.textContent = 'Проверить вторую попытку № ' + number;
-      feedback.textContent = explanation + ' Исправь ответ и попробуй ещё раз.';
+      feedback.textContent = hint + ' Исправь ответ и попробуй ещё раз.';
     }
   }
 
