@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОГЭ · Listening · Вариант 1</title>
+<link rel="stylesheet" href="../../../gia-home/lesson.css?v=6">
+<style>
+#stage { padding-top: 24px }
+.exercise label { display: block; font-weight: 800; color: #4e3c9c }
+.exercise input { width: min(100%, 22rem); min-height: 44px }
+.exercise .feedback:not(:empty) { max-width: 58ch }
+audio { display:block; width:100%; }
+#results { margin-top: 1.25rem }
+</style>
+<script src="data.js" defer></script>
+<script src="../practice.js?v=2" defer></script>
+</head>
+<body data-listening-series>
+<main id="stage">
+  <section class="catalog">
+    <p><a href="../">← Все варианты Listening</a></p>
+    <h1 lang="en">Listening</h1>
+    <p class="lead" id="variant-title"></p>
+    <div id="variant-content" hidden>
+    <p>Прослушай интервью и заполни пропуски. Впиши по одному слову из записи без артикля. Числа пиши буквами. На каждый ответ две попытки.</p>
+    <section class="sheet" aria-labelledby="recording">
+      <h2 id="recording">Запись для аудирования</h2>
+      <audio controls preload="metadata" id="variant-audio" aria-label="Запись для аудирования"></audio>
+      <p>Перед первым прослушиванием прочитай пункты 6–11. Затем прослушай диалог дважды. В некоторых записях повтор уже включён.</p>
+    </section>
+    <div id="exercise"></div>
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Результат</h2>
+      <button id="check-all" class="primary" type="button">Проверить все ответы</button>
+      <p id="progress" role="status"></p>
+    </section>
+    <p class="source-note">Аудио, задания и ключи — <a id="variant-source">каталог «РЕШУ ОГЭ»</a>.</p>
+    </div>
+    <noscript>Включи JavaScript для автоматической проверки.</noscript>
+  </section>
+</main>
+</body>
+</html>
