@@ -14,12 +14,12 @@ const tasks = [
 ];
 
 const spelling = {
-  SLEEP: { ending: '-y', otherForms: ['sleeps', 'slept', 'sleeping', 'sleeper'] },
-  CHEER: { ending: '-ful', otherForms: ['cheered', 'cheering', 'cheers', 'cheerfully', 'cheerless', 'cheerfulness'] },
-  INFORM: { ending: '-ation', otherForms: ['informed', 'informing', 'informs', 'informal', 'informative'] },
-  HARM: { ending: '-less', otherForms: ['harms', 'harmed', 'harming', 'harmful', 'harmlessly', 'harmlessness'] },
-  APPEAR: { ending: '-ance', otherForms: ['appears', 'appeared', 'appearing', 'apparent', 'apparently', 'disappear'] },
-  ABSOLUTE: { ending: '-ly', otherForms: ['absolutes', 'absolutism'] }
+  SLEEP: { otherForms: ['sleeps', 'slept', 'sleeping', 'sleeper'] },
+  CHEER: { otherForms: ['cheered', 'cheering', 'cheers', 'cheerfully', 'cheerless', 'cheerfulness'] },
+  INFORM: { otherForms: ['informed', 'informing', 'informs', 'informal', 'informative'] },
+  HARM: { otherForms: ['harms', 'harmed', 'harming', 'harmful', 'harmlessly', 'harmlessness'] },
+  APPEAR: { otherForms: ['appears', 'appeared', 'appearing', 'apparent', 'apparently', 'disappear'] },
+  ABSOLUTE: { otherForms: ['absolutes', 'absolutism'] }
 };
 
 function isNearSpelling(value, answer) {
@@ -34,25 +34,12 @@ function isNearSpelling(value, answer) {
 }
 
 function mistakeHint(stem, value, answer, explanation) {
-  const { ending, otherForms } = spelling[stem];
-  if (stem === 'CHEER' && /^cheerful{2,}$/.test(value)) {
-    return 'Прилагательное выбрано верно. Проверь написание суффикса: в -ful только одна буква l.';
+  const { otherForms } = spelling[stem];
+  const knownTypo = stem === 'CHEER' && /^cheerful{2,}$/.test(value);
+  if (knownTypo || (value !== stem.toLowerCase() && !otherForms.includes(value) && isNearSpelling(value, answer))) {
+    return 'Ошибка в написании. Проверь слово.';
   }
-  if (stem === 'INFORM' && value === 'informations') {
-    return 'Существительное выбрано верно. Оно неисчисляемое, поэтому проверь, нужно ли здесь окончание множественного числа.';
-  }
-  if (value === stem.toLowerCase() || otherForms.includes(value) || !isNearSpelling(value, answer)) {
-    return explanation;
-  }
-  const suffix = ending.slice(1);
-  const base = answer.slice(0, -suffix.length);
-  if (value.startsWith(base)) {
-    return 'Похоже, форма выбрана верно. Проверь написание суффикса ' + ending + '.';
-  }
-  if (value.endsWith(suffix)) {
-    return 'Похоже, суффикс выбран верно. Проверь порядок и количество букв перед ним.';
-  }
-  return 'Похоже, ты выбрал нужную форму. Проверь написание: нет ли пропущенной, лишней или переставленной буквы.';
+  return explanation;
 }
 
 function make(tag, text = '', className = '') {
