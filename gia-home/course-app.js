@@ -80,6 +80,7 @@ function quiz(root, key, questions, complete = () => finishStep(key)) {
     const feedback = status();
     choices.forEach(choice => actions.append(btn(choice, event => {
       const picked = event.currentTarget;
+      rememberAnswer(key, index, question, choice, choice === answer);
       for (const option of actions.children) option.classList.remove('wrong');
       if (choice !== answer) {
         picked.classList.add('wrong');
@@ -119,7 +120,9 @@ function writing(root, key, items, complete = () => finishStep(key)) {
     form.addEventListener('submit', event => {
       event.preventDefault();
       const typed = normalize(input.value);
-      if (!answers.some(answer => normalize(answer) === typed)) {
+      const right = answers.some(answer => normalize(answer) === typed);
+      rememberAnswer(key, index, prompt, input.value, right);
+      if (!right) {
         input.setAttribute('aria-invalid','true');
         feedback.className = 'feedback error';
         feedback.textContent = 'Правильно: ' + answers[0] + '. Введи ответ ещё раз.';
@@ -370,6 +373,7 @@ function wordChallenge(root,words,contexts,key='challenge') {
       if(solved)return;
       const picked=event.currentTarget;
       const [right,meaning]=words[index];
+      rememberAnswer(key, index, contexts[index], word, word === right);
       if(word!==right) {
         if(!attempted)misses++;
         attempted=true;picked.disabled=true;picked.classList.add('wrong');
@@ -633,6 +637,7 @@ function definitionsMatch(root,key,definitions) {
         feedback.textContent='';
         return;
       }
+      rememberAnswer(key, index, definition, select.value, select.value === word);
       if(select.value!==word){
         select.setAttribute('aria-invalid','true');
         feedback.className='feedback error';
@@ -804,6 +809,7 @@ function renderLesson(item){
   })];
   const end=el('section','','slide cover');summary=status();completion=status();
   end.append(el('h2','Результат урока'),summary,completion,link('← К списку уроков','./#'+groups.find(g=>g.lessons.includes(item)).id));
+  if (assessedSteps) end.insertBefore(reportForm(course.id + '-' + item.id + '-home', item.title, steps.map(([key])=>key).filter(Boolean)), end.lastElementChild);
   panels.push(end);
   dotButtons=panels.map((_,index)=>{
     const dot=btn('',()=>show(index));

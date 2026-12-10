@@ -87,6 +87,7 @@ function quiz(root, key, questions) {
     const feedback = status();
     choices.forEach(choice => actions.append(btn(choice, event => {
       const picked = event.currentTarget;
+      rememberAnswer(key, index, question, choice, choice === answer);
       for (const option of actions.children) option.classList.remove('wrong');
       if (choice !== answer) {
         picked.classList.add('wrong');
@@ -126,7 +127,9 @@ function writing(root, key, items) {
     form.addEventListener('submit', event => {
       event.preventDefault();
       const typed = normalize(input.value);
-      if (!answers.some(answer => normalize(answer) === typed)) {
+      const right = answers.some(answer => normalize(answer) === typed);
+      rememberAnswer(key, index, prompt, input.value, right);
+      if (!right) {
         input.setAttribute('aria-invalid','true');
         feedback.className = 'feedback error';
         feedback.textContent = 'Правильно: ' + answers[0] + '. Введи ответ ещё раз.';
@@ -262,6 +265,7 @@ end.append(el('h2','Занятие пройдено?'),summary,btn('🎉 Я сд
   saved.finished=true;persist();completion.textContent='Урок отмечен на этом устройстве.';
 },'primary'),completion);
 if(saved.finished)completion.textContent='Урок уже отмечен на этом устройстве.';
+end.append(reportForm('giab1-st-l1-home', document.title, lesson.map(([key])=>key).filter(Boolean)));
 panels.push(end);
 const dotButtons=panels.map((_,index)=>{
   const control=btn('',()=>show(index));control.setAttribute('aria-label',
