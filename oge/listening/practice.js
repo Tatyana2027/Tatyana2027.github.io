@@ -83,6 +83,7 @@ const checkers = tasks.map(([labelText, answers, explanation], index) => {
   input.id = 'answer-' + number;
   input.lang = 'en';
   input.autocomplete = 'off';
+  input.maxLength = 80;
   input.autocapitalize = 'none';
   input.spellcheck = false;
   label.htmlFor = input.id;
@@ -93,10 +94,11 @@ const checkers = tasks.map(([labelText, answers, explanation], index) => {
   feedback.setAttribute('role', 'status');
   input.setAttribute('aria-describedby', feedback.id);
 
-  let triedOnce = false;
+  let firstMistake = null;
   function check() {
     if (button.disabled) return;
-    const value = input.value.trim().toLowerCase();
+    const submitted = input.value.trim();
+    const value = submitted.toLowerCase();
     if (!value) {
       feedback.className = 'feedback error';
       feedback.textContent = 'Впиши ответ.';
@@ -108,15 +110,15 @@ const checkers = tasks.map(([labelText, answers, explanation], index) => {
     input.setAttribute('aria-invalid', String(!right));
     button.disabled = true;
 
-    if (right || triedOnce) {
+    if (right || firstMistake !== null) {
       input.readOnly = true;
-      results[index] = { right, value };
+      results[index] = { right, submitted, firstMistake };
       finished++;
       if (right) correct++;
       feedback.textContent = right ? '✓ Верно.' : 'Во второй попытке снова ошибка. ' + hint;
       paint();
     } else {
-      triedOnce = true;
+      firstMistake = submitted;
       button.textContent = 'Вторая попытка';
       feedback.textContent = hint + ' Исправь ответ и попробуй ещё раз.';
     }
@@ -136,6 +138,21 @@ const checkers = tasks.map(([labelText, answers, explanation], index) => {
 
 document.querySelector('#check-all').addEventListener('click', () => checkers.forEach(check => check()));
 paint();
+
+function buildAttemptReport() {
+  const second = results.filter(result => result.right && result.firstMistake !== null).length;
+  const lines = [
+    'Listening · вариант 2 · ' + correct + ' из ' + tasks.length,
+    'С первой попытки: ' + (correct - second) + '. Со второй: ' + second +
+      '. Две ошибки: ' + (tasks.length - correct) + '.'
+  ];
+  results.forEach(({ right, submitted, firstMistake }, index) => {
+    if (firstMistake === null) return;
+    lines.push('ОГЭ №' + (index + 6) + ' · ' + tasks[index][0] +
+      ': ✗ «' + firstMistake + '» → ' + (right ? '✓' : '✗') + ' «' + submitted + '»');
+  });
+  return lines.join('\n');
+}
 
 const reportForm = document.querySelector('#report-form');
 if (reportForm) {
@@ -168,9 +185,7 @@ if (reportForm) {
       m: tasks.length,
       f: finished,
       d: results.map(({ right }) => Number(right)).join(''),
-      e: results.flatMap(({ right, value }, index) => right ? [] : [
-        'ОГЭ Listening №' + (index + 6) + ' · ' + tasks[index][0] + ': ✗ ' + value
-      ]).join('\n') || '-'
+      e: buildAttemptReport()
     });
     button.disabled = true;
     reportStatus.className = 'feedback';
