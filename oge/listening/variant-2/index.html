@@ -23,7 +23,7 @@
 audio { display:block; width:100%; }
 #results { margin-top: 1.25rem }
 </style>
-<script src="../practice.js?v=4" defer></script>
+<script src="../practice.js?v=5" defer></script>
 </head>
 <body data-listening-variant="2">
 <main id="stage">
@@ -34,8 +34,8 @@ audio { display:block; width:100%; }
     <p>Прослушай интервью и заполни пропуски. Впиши по одному слову из записи без артикля. Числа пиши буквами. На каждый ответ две попытки.</p>
     <section class="sheet" aria-labelledby="recording">
       <h2 id="recording">Запись интервью</h2>
-      <audio controls preload="metadata" src="https://en-oge.sdamgia.ru/files/82533.mp3" aria-label="Интервью для варианта 2"></audio>
-      <p>Перед первым прослушиванием прочитай пункты 6–11. Затем включи запись и следуй её инструкциям.</p>
+      <audio controls preload="metadata" src="interview.mp3" aria-label="Интервью для варианта 2"></audio>
+      <p>Перед первым прослушиванием прочитай пункты 6–11. Затем прослушай диалог. При необходимости включи его ещё раз.</p>
     </section>
     <section class="sheet" aria-label="Таблица заданий 6–11">
       <table id="exercise-table">
@@ -48,6 +48,13 @@ audio { display:block; width:100%; }
       <button id="check-all" class="primary" type="button">Проверить все ответы</button>
       <p id="progress" role="status"></p>
     </section>
+    <form id="report-form" class="sheet" aria-labelledby="report-title">
+      <h2 id="report-title">Отправить результат учителю</h2>
+      <label for="student-name">Имя и фамилия</label>
+      <input id="student-name" autocomplete="name" required minlength="2" maxlength="100">
+      <button type="submit" class="primary">Отправить результат в Oxy</button>
+      <p id="report-status" role="status"></p>
+    </form>
     <p class="source-note">Интервью и задания 6–11 из каталога <a href="https://en-oge.sdamgia.ru/problem?id=10524">«РЕШУ ОГЭ»</a>.</p>
     <noscript>Включи JavaScript для автоматической проверки.</noscript>
   </section>

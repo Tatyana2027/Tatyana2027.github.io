@@ -61,6 +61,7 @@ const exercise = document.querySelector('#exercise');
 const progress = document.querySelector('#progress');
 let correct = 0;
 let finished = 0;
+const results = Array(tasks.length).fill(null);
 function paint() {
   progress.textContent = 'Верно: ' + correct + ' из ' + tasks.length +
     '. Завершено: ' + finished + ' из ' + tasks.length + '.';
@@ -109,6 +110,7 @@ const checkers = tasks.map(([labelText, answers, explanation], index) => {
 
     if (right || triedOnce) {
       input.readOnly = true;
+      results[index] = { right, value };
       finished++;
       if (right) correct++;
       feedback.textContent = right ? '✓ Верно.' : 'Во второй попытке снова ошибка. ' + hint;
@@ -134,3 +136,64 @@ const checkers = tasks.map(([labelText, answers, explanation], index) => {
 
 document.querySelector('#check-all').addEventListener('click', () => checkers.forEach(check => check()));
 paint();
+
+const reportForm = document.querySelector('#report-form');
+if (reportForm) {
+  const studentName = document.querySelector('#student-name');
+  const reportStatus = document.querySelector('#report-status');
+  try {
+    const previous = JSON.parse(localStorage.getItem('home:name'));
+    if (typeof previous === 'string') studentName.value = previous;
+  } catch {}
+  reportForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = reportForm.querySelector('button');
+    if (button.disabled) return;
+    const name = studentName.value.trim();
+    if (name.length < 2) {
+      reportStatus.textContent = 'Напиши имя и фамилию.';
+      studentName.focus();
+      return;
+    }
+    if (finished < tasks.length) {
+      reportStatus.textContent = 'Заверши проверку всех шести заданий, включая вторую попытку после ошибки.';
+      return;
+    }
+    const score = correct;
+    const query = new URLSearchParams({
+      a: 'home-done',
+      l: 'oge-listening-variant-2',
+      n: name,
+      s: score,
+      m: tasks.length,
+      f: finished,
+      d: results.map(({ right }) => Number(right)).join(''),
+      e: results.flatMap(({ right, value }, index) => right ? [] : [
+        'ОГЭ Listening №' + (index + 6) + ' · ' + tasks[index][0] + ': ✗ ' + value
+      ]).join('\n') || '-'
+    });
+    button.disabled = true;
+    reportStatus.className = 'feedback';
+    reportStatus.textContent = 'Отправляю…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch('https://functions.yandexcloud.net/d4e6a8hb8dpme19oj6i2?' + query, {
+        cache: 'no-store', signal: controller.signal
+      });
+      if (!response.ok) throw new Error('Report request failed');
+      const result = await response.json();
+      if (result?.ok === false || result?.error) throw new Error('Report rejected');
+      try { localStorage.setItem('home:name', JSON.stringify(name)); } catch {}
+      studentName.readOnly = true;
+      reportStatus.className = 'feedback success';
+      reportStatus.textContent = 'Отправлено: ' + score + ' из ' + tasks.length + '.';
+    } catch {
+      reportStatus.className = 'feedback error';
+      reportStatus.textContent = 'Не удалось подтвердить отправку. Попробуй ещё раз.';
+      button.disabled = false;
+    } finally {
+      clearTimeout(timeout);
+    }
+  });
+}
