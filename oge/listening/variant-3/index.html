@@ -22,6 +22,8 @@
 }
 audio { display:block; width:100%; }
 #results { margin-top: 1.25rem }
+#report-form { scroll-margin-top: 16px; }
+.report-link { font-weight: 800; }
 </style>
 <script src="../interviews.js?v=1" defer></script>
 <script src="../practice.js?v=7" defer></script>
@@ -31,6 +33,7 @@ audio { display:block; width:100%; }
   <section class="catalog">
     <p><a href="../">← К демоверсии ФИПИ</a></p>
     <h1 lang="en">Listening</h1>
+    <p><a class="report-link" href="#report-form">Перейти к отправке результата в Oxy ↓</a></p>
     <p class="lead">Вариант 3 · задания 6–11</p>
     <p>Прослушай интервью и заполни пропуски. Впиши по одному слову из записи без артикля. Числа пиши буквами. На каждый ответ две попытки.</p>
     <section class="sheet" aria-labelledby="recording">
@@ -50,10 +53,11 @@ audio { display:block; width:100%; }
       <p id="progress" role="status"></p>
     </section>
     <form id="report-form" class="sheet" aria-labelledby="report-title">
-      <h2 id="report-title">Отправить результат учителю</h2>
+      <h2 id="report-title">Отправить результат на проверку</h2>
+      <p>Проверь ответы на все шесть заданий, затем введи имя и фамилию и отправь результат учителю.</p>
       <label for="student-name">Имя и фамилия</label>
       <input id="student-name" autocomplete="name" required minlength="2" maxlength="100">
-      <button type="submit" class="primary">Отправить результат в Oxy</button>
+      <button type="submit" class="primary">Отправить на проверку в Oxy</button>
       <p id="report-status" role="status"></p>
     </form>
     <p class="source-note">Интервью и задания 6–11 из каталога <a href="https://en-oge.sdamgia.ru/problem?id=8591">«РЕШУ ОГЭ»</a>.</p>
