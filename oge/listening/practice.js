@@ -15,16 +15,8 @@ const demoTasks = [
 
 const variant = document.body.dataset.listeningVariant || '1';
 const extraInterview = typeof additionalInterviews === 'undefined' ? undefined : additionalInterviews[variant];
-const variantTwo = variant === '2';
-const tasks = extraInterview?.tasks ?? (variantTwo ? [
-  ['Pet', ['dog'], 'Вспомни, какое домашнее животное есть у собеседника.'],
-  ['Dream job', ['pilot'], 'Услышь, о какой профессии мечтает собеседник.'],
-  ['Number of hours spent online per week', ['fifteen'], 'Нужно число часов за неделю. Запиши его буквами по-английски.'],
-  ['The foreign language he/she speaks', ['russian'], 'Запиши название иностранного языка, на котором говорит собеседник.'],
-  ['Favourite food', ['fish'], 'Услышь, какую еду собеседник называет любимой.'],
-  ['Regular sports activity', ['skateboarding'], 'Услышь, каким видом спорта собеседник занимается регулярно.']
-] : demoTasks);
-const numberItem = extraInterview?.numberItem ?? (variantTwo ? 8 : 7);
+const tasks = extraInterview?.tasks ?? demoTasks;
+const numberItem = extraInterview?.numberItem ?? 7;
 
 function isNearSpelling(value, answer) {
   if (!/^[a-z]+$/.test(value) || Math.abs(value.length - answer.length) > 1) return false;
