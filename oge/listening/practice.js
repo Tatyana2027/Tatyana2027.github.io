@@ -13,16 +13,18 @@ const demoTasks = [
     'Запиши занятие, которым собеседник занимается регулярно. Обрати внимание на разницу между тем, что он хотел бы делать, и тем, что делает почти каждый вечер.']
 ];
 
-const variantTwo = document.body.dataset.listeningVariant === '2';
-const tasks = variantTwo ? [
+const variant = document.body.dataset.listeningVariant || '1';
+const extraInterview = typeof additionalInterviews === 'undefined' ? undefined : additionalInterviews[variant];
+const variantTwo = variant === '2';
+const tasks = extraInterview?.tasks ?? (variantTwo ? [
   ['Pet', ['dog'], 'Вспомни, какое домашнее животное есть у собеседника.'],
   ['Dream job', ['pilot'], 'Услышь, о какой профессии мечтает собеседник.'],
   ['Number of hours spent online per week', ['fifteen'], 'Нужно число часов за неделю. Запиши его буквами по-английски.'],
   ['The foreign language he/she speaks', ['russian'], 'Запиши название иностранного языка, на котором говорит собеседник.'],
   ['Favourite food', ['fish'], 'Услышь, какую еду собеседник называет любимой.'],
   ['Regular sports activity', ['skateboarding'], 'Услышь, каким видом спорта собеседник занимается регулярно.']
-] : demoTasks;
-const numberItem = variantTwo ? 8 : 7;
+] : demoTasks);
+const numberItem = extraInterview?.numberItem ?? (variantTwo ? 8 : 7);
 
 function isNearSpelling(value, answer) {
   if (!/^[a-z]+$/.test(value) || Math.abs(value.length - answer.length) > 1) return false;
@@ -142,7 +144,7 @@ paint();
 function buildAttemptReport() {
   const second = results.filter(result => result.right && result.firstMistake !== null).length;
   const lines = [
-    'Listening · вариант 2 · ' + correct + ' из ' + tasks.length,
+    'Listening · вариант ' + variant + ' · ' + correct + ' из ' + tasks.length,
     'С первой попытки: ' + (correct - second) + '. Со второй: ' + second +
       '. Две ошибки: ' + (tasks.length - correct) + '.'
   ];
@@ -179,7 +181,7 @@ if (reportForm) {
     const score = correct;
     const query = new URLSearchParams({
       a: 'home-done',
-      l: 'oge-listening-variant-2',
+      l: 'oge-listening-variant-' + variant,
       n: name,
       s: score,
       m: tasks.length,

@@ -23,7 +23,7 @@
 audio { display:block; width:100%; }
 #results { margin-top: 1.25rem }
 </style>
-<script src="practice.js?v=4" defer></script>
+<script src="practice.js?v=7" defer></script>
 </head>
 <body>
 <main id="stage">
@@ -31,6 +31,8 @@ audio { display:block; width:100%; }
     <p><a href="../grammar/">← ОГЭ по английскому</a></p>
     <h1 lang="en">Listening</h1>
     <p><a href="variant-2/">Вариант 2 · интервью из «РЕШУ ОГЭ»</a></p>
+    <p><a href="variant-3/">Вариант 3 · возраст, школа и будущая профессия</a></p>
+    <p><a href="variant-4/">Вариант 4 · учёба, профессия и увлечения</a></p>
     <p class="lead">Демоверсия ФИПИ 2027 · задания 6–11</p>
     <p>Прослушай интервью и заполни пропуски. Впиши по одному слову из записи без артикля. Числа пиши буквами. На каждый ответ две попытки.</p>
     <section class="sheet" aria-labelledby="recording">
@@ -49,6 +51,13 @@ audio { display:block; width:100%; }
       <button id="check-all" class="primary" type="button">Проверить все ответы</button>
       <p id="progress" role="status"></p>
     </section>
+    <form id="report-form" class="sheet" aria-labelledby="report-title">
+      <h2 id="report-title">Отправить результат учителю</h2>
+      <label for="student-name">Имя и фамилия</label>
+      <input id="student-name" autocomplete="name" required minlength="2" maxlength="100">
+      <button type="submit" class="primary">Отправить результат в Oxy</button>
+      <p id="report-status" role="status"></p>
+    </form>
     <p class="source-note">Запись, задания и ключи — письменная часть демоверсии ФИПИ ОГЭ 2027, задания 6–11. © 2027 Федеральная служба по надзору в сфере образования и науки. <a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory">Материалы ФИПИ</a></p>
     <noscript>Включи JavaScript для автоматической проверки.</noscript>
   </section>
