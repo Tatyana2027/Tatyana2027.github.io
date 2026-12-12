@@ -26,3 +26,33 @@ course.units.forEach((unit, index) => {
 
   grammarUnits.append(section);
 });
+
+const shareButton = document.querySelector('#share-unit-4');
+const shareStatus = document.querySelector('#share-status');
+const practiceLink = document.querySelector('#unit-4-practice');
+
+shareButton.hidden = false;
+shareButton.addEventListener('click', async () => {
+  const url = practiceLink.href;
+  shareStatus.replaceChildren();
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: 'Get Involved! B1 · Unit 4 · Invention', url });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    shareStatus.textContent = 'Ссылка скопирована.';
+  } catch {
+    const field = document.createElement('input');
+    field.value = url;
+    field.readOnly = true;
+    field.setAttribute('aria-label', 'Ссылка на подготовку к тесту');
+    shareStatus.append(field);
+    field.focus();
+    field.select();
+  }
+});

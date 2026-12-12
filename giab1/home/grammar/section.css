@@ -26,3 +26,22 @@
 #class-materials {
   margin-top: 24px;
 }
+
+.material-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-link {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+#share-status:not(:empty) {
+  margin-top: 8px;
+}

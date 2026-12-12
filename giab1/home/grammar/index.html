@@ -6,9 +6,9 @@
 <title>Грамматика и материалы · Get Involved! B1</title>
 <link rel="stylesheet" href="../../../gia-home/lesson.css?v=6">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="section.css">
+<link rel="stylesheet" href="section.css?v=2">
 <script src="../course.js?v=6" defer></script>
-<script src="section.js" defer></script>
+<script src="section.js?v=2" defer></script>
 </head>
 <body>
 <main id="stage">
@@ -29,7 +29,11 @@
       <article class="sheet">
         <h3 lang="en">Unit 4 · Invention</h3>
         <p>Подготовка к тесту по темам занятия. Шесть разделов с заданиями, объяснениями и примерами ответов.</p>
-        <a class="practice-link" href="unit-4/">Начать подготовку →</a>
+        <div class="material-actions">
+          <a id="unit-4-practice" class="practice-link" href="unit-4/">Начать подготовку →</a>
+          <button id="share-unit-4" class="share-link" type="button" hidden>Поделиться ссылкой</button>
+        </div>
+        <div id="share-status" role="status"></div>
       </article>
     </section>
   </section>
