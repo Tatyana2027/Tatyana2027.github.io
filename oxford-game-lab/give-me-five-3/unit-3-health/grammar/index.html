@@ -72,18 +72,7 @@
     .trophy { font-size: 3.5rem; }
     .result-number { color: var(--purple); font-weight: 900; font-size: clamp(2.4rem, 10vw, 4rem); line-height: 1; margin: .22em 0; }
     #first-try { margin: 0 0 18px; }
-    .submission { max-width: 360px; margin: 0 auto 16px; }
-    .submission label { display: block; font-weight: 780; margin-bottom: 6px; }
-    .submission input {
-      display: block; width: 100%; min-height: 48px; margin-bottom: 10px;
-      border: 2px solid #b9a8db; border-radius: 12px; padding: 8px 12px;
-      font: inherit; color: var(--ink); text-align: center;
-    }
-    .submission input:focus-visible { outline: 3px solid #aa5700; outline-offset: 3px; }
-    .submission button { width: 100%; }
     button:disabled { cursor: default; opacity: .63; }
-    #submission-status { margin: 8px 0 0; font-weight: 750; }
-    #submission-status:empty { display: none; }
     .again { background: #eee8ff; }
     @media (max-width: 430px) {
       header { padding-block: 13px; }
@@ -94,6 +83,8 @@
   </style>
   <link rel="stylesheet" href="../../../share.css">
   <script src="../../../share.js" defer></script>
+  <link rel="stylesheet" href="../submission.css">
+  <script src="../submission.js" defer></script>
 </head>
 <body>
   <header class="shell"><span class="mark" aria-hidden="true">O</span> OXFORD GAME LAB <a class="unit-link" href="../">← Unit 3</a></header>
@@ -166,7 +157,7 @@
       <h2 id="result-title" tabindex="-1">Все задания пройдены!</h2>
       <p class="result-number" id="result-number"></p>
       <p id="first-try"></p>
-      <form class="submission" id="submission">
+      <form class="submission" id="submission" data-lesson="MUST / MUSTN’T">
         <label for="student-name">Твоё имя</label>
         <input id="student-name" type="text" maxlength="40" autocomplete="given-name"
           autocapitalize="words" pattern=".*\S.*" required>
@@ -203,9 +194,6 @@
     const feedback = byId('feedback');
     const next = byId('next');
     const submission = byId('submission');
-    const studentName = byId('student-name');
-    const sendResult = byId('send-result');
-    const submissionStatus = byId('submission-status');
     const again = byId('again');
     let index = 0;
     let correct = 0;
@@ -242,9 +230,6 @@
       correct = 0;
       firstTry = 0;
       submission.reset();
-      studentName.disabled = false;
-      sendResult.disabled = false;
-      submissionStatus.textContent = '';
       intro.hidden = true;
       result.hidden = true;
       quiz.hidden = false;
@@ -298,42 +283,11 @@
       quiz.hidden = true;
       byId('result-number').textContent = `${correct} / ${questions.length}`;
       byId('first-try').textContent = `С первой попытки: ${firstTry} из ${questions.length}`;
+      submission.dataset.score = `${firstTry}/${questions.length}`;
       result.hidden = false;
       byId('result-title').focus();
     });
 
-    submission.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (result.hidden || sendResult.disabled) return;
-      const name = studentName.value.trim();
-      if (!name) return;
-
-      const url = new URL('https://functions.yandexcloud.net/d4e6a8hb8dpme19oj6i2');
-      url.search = new URLSearchParams({
-        a: 'home-done',
-        l: `gmf3-Unit 3 Health · MUST / MUSTN’T · с 1-й попытки ${firstTry}/${questions.length}`,
-        n: name
-      });
-
-      sendResult.disabled = true;
-      studentName.disabled = true;
-      again.disabled = true;
-      submissionStatus.textContent = 'Отправляем результат…';
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 12000);
-      try {
-        const response = await fetch(url, { signal: controller.signal, cache: 'no-store' });
-        if (!response.ok || !(await response.json()).ok) throw new Error('Result submission failed');
-        submissionStatus.textContent = 'Результат принят. Спасибо!';
-      } catch {
-        submissionStatus.textContent = 'Не удалось подтвердить отправку. Можно попробовать ещё раз.';
-        sendResult.disabled = false;
-        studentName.disabled = false;
-      } finally {
-        clearTimeout(timeout);
-        again.disabled = false;
-      }
-    });
   </script>
 </body>
 </html>

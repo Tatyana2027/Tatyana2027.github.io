@@ -20,10 +20,13 @@
     .choice[data-state="right"] { background: #c8f7e4; border-color: #176444; opacity: 1; }
     .choice[data-state="wrong"] { background: #ffe4d1; border-color: #aa382f; }
     .feedback { min-height: 1.5em; font-weight: 750; }
+    #result { text-align: center; }
     .final-score { color: #5228c6; font-size: 2rem; font-weight: 900; }
   </style>
   <link rel="stylesheet" href="../../../share.css">
   <script src="../../../share.js" defer></script>
+  <link rel="stylesheet" href="../submission.css">
+  <script src="../submission.js" defer></script>
 </head>
 <body>
   <main>
@@ -64,7 +67,14 @@
       <h2 id="result-title" tabindex="-1">Все задания пройдены!</h2>
       <p class="final-score" id="result-score"></p>
       <p id="first-try"></p>
-      <button class="primary" type="button" id="again" lang="en">↻ Play again</button>
+      <form class="submission" id="submission" data-lesson="Vocabulary">
+        <label for="student-name">Твоё имя</label>
+        <input id="student-name" type="text" maxlength="40" autocomplete="given-name"
+          autocapitalize="words" pattern=".*\S.*" required>
+        <button class="primary" id="send-result" type="submit">Я сделал</button>
+        <p id="submission-status" role="status" aria-atomic="true"></p>
+      </form>
+      <button class="again" type="button" id="again" lang="en">↻ Play again</button>
     </section>
   </main>
 
@@ -84,6 +94,7 @@
     const choices = byId('choices');
     const feedback = byId('feedback');
     const next = byId('next');
+    const submission = byId('submission');
     const total = habits.length * 2;
     let position = 0;
     let firstTry = 0;
@@ -167,6 +178,7 @@
     function start() {
       position = 0;
       firstTry = 0;
+      submission.reset();
       byId('intro').hidden = true;
       byId('result').hidden = true;
       byId('quiz').hidden = false;
@@ -185,6 +197,7 @@
       byId('quiz').hidden = true;
       byId('result-score').textContent = `${position} / ${total}`;
       byId('first-try').textContent = `С первой попытки: ${firstTry} из ${total}`;
+      submission.dataset.score = `${firstTry}/${total}`;
       byId('result').hidden = false;
       byId('result-title').focus();
     });

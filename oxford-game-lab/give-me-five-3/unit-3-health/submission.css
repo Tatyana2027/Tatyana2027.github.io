@@ -1,0 +1,11 @@
+.submission { max-width: 360px; margin: 0 auto 16px; }
+.submission label { display: block; font-weight: 780; margin-bottom: 6px; }
+.submission input {
+  display: block; width: 100%; min-height: 48px; margin-bottom: 10px;
+  border: 2px solid #b9a8db; border-radius: 12px; padding: 8px 12px;
+  font: inherit; color: var(--ink); text-align: center;
+}
+.submission input:focus-visible { outline: 3px solid #aa5700; outline-offset: 3px; }
+.submission button { width: 100%; }
+#submission-status { margin: 8px 0 0; font-weight: 750; }
+#submission-status:empty { display: none; }
