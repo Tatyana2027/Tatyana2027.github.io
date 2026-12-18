@@ -6,6 +6,7 @@
   const options = byId('options');
   const feedback = byId('feedback');
   const next = byId('next');
+  const reveal = byId('reveal');
   const send = byId('send');
   const again = byId('again');
   const submissionStatus = byId('submission-status');
@@ -25,17 +26,20 @@
   let submission;
 
   function reset() {
-    progress = lessonBlocks.map(() => ({ done: 0, first: 0, mistakes: new Set(), missed: false, solved: false }));
+    progress = lessonBlocks.map(() => ({ done: 0, correct: 0, first: 0, mistakes: new Set(), missed: false, solved: false }));
     completedAt = '';
     submission = '';
   }
 
   function show(screen, heading) {
     for (const id of screens) byId(id).hidden = id !== screen;
-    byId(heading).focus();
+    byId('cover').hidden = screen !== 'home';
+    byId(heading).focus({ preventScroll: true });
+    window.scrollTo(0, 0);
   }
 
   function showHome() {
+    if (progress[active]?.solved) clearQuestion(progress[active]);
     const buttons = lessonBlocks.map((block, index) => {
       const button = document.createElement('button');
       button.type = 'submit';
@@ -84,11 +88,11 @@
   }
 
   function updateProgress() {
-    const { done, first } = progress[active];
+    const { done, correct, first } = progress[active];
     const count = lessonBlocks[active].questions.length;
     byId('progress').max = count;
     byId('progress').value = done;
-    byId('progress-label').textContent = `${done} / ${count} correct · ${first} first try`;
+    byId('progress-label').textContent = `${done} of ${count} complete · ${correct} correct · ${first} first try`;
   }
 
   function renderQuestion() {
@@ -108,7 +112,8 @@
     byId('answer-form').hidden = type !== 'write';
     byId('answer-form').querySelector('button').disabled = false;
     next.hidden = true;
-    next.textContent = state.done + 1 === block.questions.length ? 'See results' : 'Next';
+    reveal.hidden = !state.missed;
+    next.textContent = state.done + 1 === block.questions.length ? 'See results' : 'Next question';
     options.replaceChildren();
     if (type !== 'write') {
       for (const choice of shuffle([correct, ...distractors])) {
@@ -120,7 +125,7 @@
       }
     }
     updateProgress();
-    show('challenge', 'prompt');
+    show('challenge', 'block-title');
   }
 
   function normalise(value) {
@@ -138,11 +143,18 @@
     if (!isCorrect) {
       state.missed = true;
       state.mistakes.add(topic || correct);
+      reveal.hidden = false;
       if (button) button.classList.add('incorrect');
       else answer.select();
       return;
     }
     if (!state.missed) state.first++;
+    state.correct++;
+    finishQuestion(button);
+  }
+
+  function finishQuestion(button) {
+    const state = progress[active];
     state.done++;
     state.solved = true;
     updateProgress();
@@ -153,20 +165,35 @@
     for (const choice of options.children) choice.disabled = true;
     answer.disabled = true;
     byId('answer-form').querySelector('button').disabled = true;
+    reveal.hidden = true;
     next.hidden = false;
-    next.focus();
+    next.focus({ preventScroll: true });
   }
+
+  reveal.addEventListener('click', () => {
+    const state = progress[active];
+    if (state.solved || !state.missed) return;
+    const [, , correct, , explanation] = lessonBlocks[active].questions[state.done];
+    feedback.dataset.correct = 'revealed';
+    feedback.textContent = `Answer: ${correct}. ${explanation}`;
+    const correctChoice = [...options.children].find((choice) => choice.textContent === correct);
+    finishQuestion(correctChoice);
+  });
 
   byId('answer-form').addEventListener('submit', (event) => {
     event.preventDefault();
     check(answer.value);
   });
 
+  function clearQuestion(state) {
+    state.missed = false;
+    state.solved = false;
+  }
+
   next.addEventListener('click', () => {
     const state = progress[active];
     if (!state.solved) return;
-    state.missed = false;
-    state.solved = false;
+    clearQuestion(state);
     if (state.done === lessonBlocks[active].questions.length) showResults();
     else renderQuestion();
   });
@@ -175,15 +202,16 @@
     const done = progress.reduce((sum, block) => sum + block.done, 0);
     const first = progress.reduce((sum, block) => sum + block.first, 0);
     const mistakes = [...new Set(progress.flatMap((block) => [...block.mistakes]))];
-    return { done, first, mistakes, percent: done ? Math.round(1000 * first / done) / 10 : 0 };
+    const correct = progress.reduce((sum, block) => sum + block.correct, 0);
+    return { done, correct, first, mistakes, percent: done ? Math.round(1000 * first / done) / 10 : 0 };
   }
 
   function showResults() {
-    const { done, first, mistakes, percent } = scores();
+    const { done, correct, first, mistakes, percent } = scores();
     const rows = lessonBlocks.map(({ name, questions }, index) => [
-      name, `${progress[index].done} / ${questions.length} correct · ${progress[index].first} first try`
+      name, `${progress[index].correct} / ${questions.length} correct · ${progress[index].first} first try`
     ]);
-    rows.push(['Total', `${done} / ${total}`], ['First try', `${first} / ${done} · ${percent}%`]);
+    rows.push(['Total correct', `${correct} / ${total}`], ['First try', `${first} / ${done} · ${percent}%`]);
     const list = document.createElement('dl');
     for (const [label, value] of rows) {
       const row = document.createElement('div');
@@ -210,13 +238,13 @@
 
   send.addEventListener('click', async () => {
     if (send.disabled || !completedAt) return;
-    const { done, first, mistakes, percent } = scores();
+    const { correct, first, mistakes, percent } = scores();
     const report = [
       'Get Involved A2 · NO UNIFORM DAY — What’s Your Style?',
       `Выполнено (UTC): ${completedAt}`,
       ...lessonBlocks.map(({ name, questions }, index) =>
-        `${name}: ${progress[index].done}/${questions.length} (с первой попытки: ${progress[index].first})`),
-      `Всего: ${done}/${total} · С первой попытки: ${first}/${total} (${percent}%)`,
+        `${name}: ${progress[index].correct}/${questions.length} (с первой попытки: ${progress[index].first})`),
+      `Всего: ${correct}/${total} · С первой попытки: ${first}/${total} (${percent}%)`,
       `Темы и слова для повторения: ${mistakes.join('; ') || 'Ошибок нет'}`
     ].join('\n');
 

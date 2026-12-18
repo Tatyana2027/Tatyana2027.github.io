@@ -66,3 +66,27 @@ progress { width: 100%; accent-color: #5228c6; }
   .magazine { border-radius: 18px; }
   #send { width: 100%; }
 }
+
+#challenge { padding-top: 0; overflow: hidden; }
+.challenge-header {
+  margin-inline: calc(-1 * clamp(16px, 4vw, 26px));
+  padding: clamp(16px, 4vw, 26px);
+  background: #2b175a;
+  color: #fff;
+}
+.challenge-header h2 { margin: 0; font-size: clamp(1.05rem, 4.5vw, 1.4rem); }
+.challenge-header .hint { margin: .45rem 0 .25rem; color: #f0e9ff; font-size: .88rem; }
+.challenge-header progress { display: block; accent-color: #9be4bf; }
+#challenge .instruction { margin: 1.1rem 0 .25rem; font-size: .9rem; }
+#prompt { margin: 0 0 .9rem; }
+#question-photo {
+  width: min(100%, 290px);
+  max-height: 265px;
+  margin: 0 auto 1rem;
+  object-fit: contain;
+  background: #f6f2ff;
+}
+#feedback:empty { display: none; }
+#feedback[data-correct="revealed"] { color: #43209e; }
+#challenge .actions { margin-top: .9rem; }
+#reveal { border-color: #ded3f9; }
