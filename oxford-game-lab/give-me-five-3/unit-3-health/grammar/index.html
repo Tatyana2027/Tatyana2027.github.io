@@ -51,6 +51,9 @@
     progress::-webkit-progress-value { background: #6034d8; border-radius: 12px; }
     progress::-moz-progress-bar { background: #6034d8; border-radius: 12px; }
     .prompt { margin-top: 16px; padding: 14px; border-radius: 18px; background: #f5f0ff; }
+    .prompt.has-picture { display: grid; grid-template-columns: clamp(72px, 24vw, 128px) minmax(0, 1fr); align-items: center; gap: 12px; }
+    .question-art { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .translation { margin: .45rem 0 0; color: #503c75; font-size: .9rem; }
     .symbol { font-size: 2rem; }
     .prompt h2 { margin: .45rem 0 0; font-size: clamp(1.4rem, 5vw, 2.15rem); line-height: 1.28; overflow-wrap: anywhere; }
     #blank { color: #5326c2; }
@@ -133,9 +136,13 @@
         <span id="score"></span>
       </div>
       <progress id="progress" value="0" max="15" aria-label="Выполнено заданий"></progress>
-      <div class="prompt">
-        <span class="symbol" id="symbol" aria-hidden="true"></span>
-        <h2 id="question" tabindex="-1" lang="en"><span id="subject"></span> <span id="blank">___</span> <span id="phrase"></span></h2>
+      <div class="prompt" id="prompt">
+        <img class="question-art" id="question-art" width="320" height="320" alt="" hidden>
+        <div>
+          <span class="symbol" id="symbol" aria-hidden="true"></span>
+          <h2 id="question" tabindex="-1" lang="en"><span id="subject"></span> <span id="blank">___</span> <span id="phrase"></span></h2>
+          <p class="translation" id="translation" hidden></p>
+        </div>
       </div>
       <p class="instruction" id="instruction">Выбери слово для пропуска.</p>
       <div class="choices" role="group" aria-labelledby="instruction">
@@ -175,10 +182,10 @@
       { subject: 'You', phrase: 'go to bed very late.', answer: 'mustn’t', icon: '🌙', clue: 'ложиться спать очень поздно' },
       { subject: 'We', phrase: 'wash our hands before lunch.', answer: 'must', icon: '🧼', clue: 'мыть руки перед обедом' },
       { subject: 'You', phrase: 'eat healthy snacks after school.', answer: 'must', icon: '🍎', clue: 'есть полезные перекусы после школы' },
-      { subject: 'We', phrase: 'sit on the sofa all day.', answer: 'mustn’t', icon: '🛋️', clue: 'сидеть на диване весь день' },
+      { subject: 'We', phrase: 'sit on the sofa all day.', answer: 'mustn’t', icon: '🛋️', clue: 'сидеть на диване весь день', image: 'sit-on-sofa.jpg' },
       { subject: 'You', phrase: 'watch TV all night.', answer: 'mustn’t', icon: '📺', clue: 'смотреть телевизор всю ночь' },
       { subject: 'We', phrase: 'be active every day.', answer: 'must', icon: '⚽', clue: 'двигаться каждый день' },
-      { subject: 'You', phrase: 'cover your mouth when you cough.', answer: 'must', icon: '🤧', clue: 'прикрывать рот, когда кашляешь' },
+      { subject: 'You', phrase: 'cover your mouth when you cough.', answer: 'must', icon: '🤧', clue: 'прикрывать рот, когда кашляешь', image: 'cover-a-cough.jpg' },
       { subject: 'You', phrase: 'eat with dirty hands.', answer: 'mustn’t', icon: '✋', clue: 'есть грязными руками' },
       { subject: 'We', phrase: 'eat fruit and vegetables.', answer: 'must', icon: '🥕', clue: 'есть фрукты и овощи' },
       { subject: 'You', phrase: 'play video games all night.', answer: 'mustn’t', icon: '🎮', clue: 'играть в видеоигры всю ночь' },
@@ -212,6 +219,16 @@
       hadMistake = false;
       byId('position').textContent = `Задание ${index + 1} из ${questions.length}`;
       byId('symbol').textContent = question.icon;
+      const illustrated = Boolean(question.image);
+      const picture = byId('question-art');
+      const translation = byId('translation');
+      byId('prompt').classList.toggle('has-picture', illustrated);
+      picture.hidden = !illustrated;
+      translation.hidden = !illustrated;
+      byId('symbol').hidden = illustrated;
+      translation.textContent = illustrated ? question.clue : '';
+      if (illustrated) picture.src = question.image;
+      else picture.removeAttribute('src');
       byId('subject').textContent = question.subject;
       byId('blank').textContent = '___';
       byId('phrase').textContent = question.phrase;
