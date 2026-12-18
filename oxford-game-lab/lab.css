@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  font-family: "Nunito", ui-rounded, "Avenir Next", system-ui, sans-serif;
+  color: #221548;
+  background: #f6f2ff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 90% 0%, #e4d7ff, transparent 55%); }
+main { width: min(100% - 32px, 720px); margin-inline: auto; padding-block: 20px 36px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 12px; color: #43209e; font-weight: 760; }
+.hero { background: #43209e; color: white; border-radius: 24px; padding: clamp(20px, 5vw, 36px); }
+.hero p { margin: 0 0 .45rem; color: #d3ffd9; font-weight: 780; }
+h1 { margin: 0; font-size: clamp(1.7rem, 7vw, 3rem); line-height: 1.12; }
+.cards { display: grid; gap: 12px; margin-top: 16px; }
+.card, .panel { padding: clamp(16px, 4vw, 26px); background: white; border: 1px solid #ded3f9; border-radius: 20px; box-shadow: 0 5px 0 #e7dcff; }
+.card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.card:hover { border-color: #5228c6; }
+.icon { display: grid; place-items: center; width: 48px; height: 48px; font-size: 1.55rem; background: #c8f7e4; border-radius: 14px; }
+.card:nth-child(even) .icon { background: #ffe4d1; }
+.card strong { display: block; font-size: 1.15rem; }
+.card small { display: block; margin-top: 3px; font-size: .9rem; }
+.arrow { color: #5228c6; font-size: 1.4rem; }
+.panel { margin-top: 16px; }
+button { min-height: 48px; border: 2px solid transparent; border-radius: 12px; padding: .6rem .9rem; font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; opacity: .7; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #aa5700; outline-offset: 3px; }
+.primary { background: #5228c6; color: white; }

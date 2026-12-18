@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healthy Habits · Give Me Five 3 · Oxford Game Lab</title>
+  <link rel="stylesheet" href="../../../lab.css">
+  <style>
+    h2 { margin: 0 0 .6rem; line-height: 1.2; }
+    .words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; padding: 0; list-style: none; }
+    .words li { border-radius: 12px; background: #f5f0ff; padding: 10px 12px; }
+    .words strong { display: block; }
+    .words span { font-size: .92rem; }
+    .score { margin: 0 0 .5rem; font-weight: 800; }
+    progress { width: 100%; accent-color: #5228c6; }
+    .prompt { margin-top: 12px; background: #f5f0ff; border-radius: 14px; padding: 12px; }
+    .prompt p { margin: .25rem 0 0; font-size: clamp(1.3rem, 5vw, 1.75rem); font-weight: 850; }
+    .choices { display: grid; gap: 8px; }
+    .choice { background: #e7dcff; color: #221548; }
+    .choice[data-state="right"] { background: #c8f7e4; border-color: #176444; opacity: 1; }
+    .choice[data-state="wrong"] { background: #ffe4d1; border-color: #aa382f; }
+    .feedback { min-height: 1.5em; font-weight: 750; }
+    .final-score { color: #5228c6; font-size: 2rem; font-weight: 900; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../">← Unit 3 — Health</a>
+    <header class="hero" lang="en"><p>Unit 3 — Health · Vocabulary</p><h1>Healthy Habits</h1></header>
+
+    <section class="panel" id="intro" aria-labelledby="words-title">
+      <h2 id="words-title">Вспомни фразы</h2>
+      <ul class="words" id="words"></ul>
+      <button class="primary" type="button" id="start" lang="en">Let’s play! →</button>
+      <noscript><p>Чтобы сыграть, включи JavaScript в браузере.</p></noscript>
+    </section>
+
+    <section class="panel" id="quiz" aria-label="Задания" hidden>
+      <p class="score" id="score"></p>
+      <progress id="progress" max="12" value="0" aria-label="Выполнено заданий"></progress>
+      <div class="prompt">
+        <h2 id="round"></h2>
+        <p id="question" tabindex="-1"></p>
+      </div>
+      <p id="instruction"></p>
+      <div class="choices" id="choices" role="group" aria-labelledby="instruction"></div>
+      <p class="feedback" id="feedback" role="status"></p>
+      <button class="primary" type="button" id="next" hidden></button>
+    </section>
+
+    <section class="panel" id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Все задания пройдены!</h2>
+      <p class="final-score" id="result-score"></p>
+      <p id="first-try"></p>
+      <button class="primary" type="button" id="again" lang="en">↻ Play again</button>
+    </section>
+  </main>
+
+  <script>
+    const habits = [
+      { en: 'go to bed early', ru: 'ложиться спать рано', icon: '🛏️', healthy: true },
+      { en: 'eat lots of sweets', ru: 'есть много сладостей', icon: '🍬', healthy: false },
+      { en: 'be active', ru: 'активно двигаться', icon: '⚽', healthy: true },
+      { en: 'go to bed late', ru: 'ложиться спать поздно', icon: '🌙', healthy: false },
+      { en: 'eat healthy snacks', ru: 'есть полезные перекусы', icon: '🍎', healthy: true },
+      { en: 'be lazy', ru: 'лениться', icon: '🛋️', healthy: false }
+    ];
+    const distractors = [[3, 5], [4, 0], [5, 1], [0, 4], [1, 2], [2, 3]];
+    const roundTwoOrder = [1, 2, 0, 5, 3, 4];
+    const byId = (id) => document.getElementById(id);
+    const question = byId('question');
+    const choices = byId('choices');
+    const feedback = byId('feedback');
+    const next = byId('next');
+    const total = habits.length * 2;
+    let position = 0;
+    let firstTry = 0;
+    let hadMistake = false;
+    let solved = false;
+
+    for (const habit of habits) {
+      const row = document.createElement('li');
+      const phrase = document.createElement('strong');
+      phrase.lang = 'en';
+      phrase.textContent = habit.en;
+      const translation = document.createElement('span');
+      translation.textContent = habit.ru;
+      row.append(phrase, translation);
+      byId('words').append(row);
+    }
+
+    function showQuestion() {
+      const sorting = position >= habits.length;
+      const index = sorting ? roundTwoOrder[position - habits.length] : position;
+      const habit = habits[index];
+      solved = false;
+      hadMistake = false;
+      feedback.textContent = '';
+      next.hidden = true;
+      byId('score').textContent = `Задание ${position + 1} из ${total} · Верно: ${position}`;
+      byId('progress').value = position;
+      byId('round').textContent = sorting ? 'Полезно или вредно?' : 'Как это по-английски?';
+      question.lang = sorting ? 'en' : 'ru';
+      question.textContent = sorting ? habit.en : `${habit.icon} ${habit.ru}`;
+      byId('instruction').textContent = sorting ? 'Выбери, к какой группе относится привычка.' : 'Найди английскую фразу.';
+
+      let options;
+      let answer;
+      if (sorting) {
+        options = ['Healthy habit', 'Unhealthy habit'];
+        answer = options[habit.healthy ? 0 : 1];
+      } else {
+        const [first, second] = distractors[index];
+        options = [habits[first].en, habits[second].en];
+        options.splice((index * 2 + 1) % 3, 0, habit.en);
+        answer = habit.en;
+      }
+
+      choices.replaceChildren();
+      for (const label of options) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'choice';
+        button.lang = 'en';
+        button.textContent = label;
+        button.addEventListener('click', () => checkAnswer(button, label === answer, habit, sorting));
+        choices.append(button);
+      }
+      question.focus();
+    }
+
+    function checkAnswer(button, correct, habit, sorting) {
+      if (solved) return;
+      if (!correct) {
+        hadMistake = true;
+        button.dataset.state = 'wrong';
+        feedback.textContent = sorting ? `Подумай ещё раз. Это значит «${habit.ru}».` : 'Попробуй другую фразу.';
+        return;
+      }
+      solved = true;
+      if (!hadMistake) firstTry += 1;
+      for (const choice of choices.children) {
+        choice.disabled = true;
+        delete choice.dataset.state;
+      }
+      button.dataset.state = 'right';
+      feedback.textContent = `✓ Верно! ${habit.en} — ${habit.ru}.`;
+      byId('score').textContent = `Задание ${position + 1} из ${total} · Верно: ${position + 1}`;
+      byId('progress').value = position + 1;
+      next.textContent = position + 1 === total ? 'Показать результат →' : 'Дальше →';
+      next.hidden = false;
+      next.focus();
+    }
+
+    function start() {
+      position = 0;
+      firstTry = 0;
+      byId('intro').hidden = true;
+      byId('result').hidden = true;
+      byId('quiz').hidden = false;
+      showQuestion();
+    }
+
+    byId('start').addEventListener('click', start);
+    byId('again').addEventListener('click', start);
+    next.addEventListener('click', () => {
+      if (!solved) return;
+      position += 1;
+      if (position < total) {
+        showQuestion();
+        return;
+      }
+      byId('quiz').hidden = true;
+      byId('result-score').textContent = `${position} / ${total}`;
+      byId('first-try').textContent = `С первой попытки: ${firstTry} из ${total}`;
+      byId('result').hidden = false;
+      byId('result-title').focus();
+    });
+  </script>
+</body>
+</html>
