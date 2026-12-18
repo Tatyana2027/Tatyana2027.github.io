@@ -6,14 +6,18 @@
   <title>Unit 3 — Health · Oxford Game Lab</title>
   <link rel="stylesheet" href="../../lab.css">
   <link rel="stylesheet" href="../../share.css">
-  <script src="../../share.js" defer></script>
+  <script src="../../share.js?v=unit3-links" defer></script>
+  <style>
+    .activity-group .share-links { margin: 8px 0 0; }
+    .activity-group + .activity-group .icon { background: #ffe4d1; }
+  </style>
 </head>
 <body>
   <main>
     <a class="back" href="../">← Give Me Five 3</a>
     <header class="hero" lang="en"><p>Give Me Five 3</p><h1>Unit 3 — Health</h1></header>
     <div class="share-links">
-      <button type="button" aria-controls="share-details">Поделиться ссылкой</button>
+      <button type="button" aria-controls="share-details">Поделиться всем Unit 3</button>
       <div class="share-details" id="share-details" hidden>
         <label>Ссылка для детей
           <input type="url" readonly value="https://tatyana2027.github.io/oxford-game-lab/give-me-five-3/unit-3-health/">
@@ -23,16 +27,38 @@
     </div>
 
     <nav class="cards" aria-label="Упражнения Unit 3">
-      <a class="card" href="grammar/">
-        <span class="icon" aria-hidden="true">⚡</span>
-        <span><strong lang="en">Grammar · MUST / MUSTN’T</strong><small>15 заданий с отправкой результата в Окси</small></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="card" href="vocabulary/">
-        <span class="icon" aria-hidden="true">🍎</span>
-        <span><strong lang="en">Vocabulary · Healthy Habits</strong><small>6 фраз, 2 раунда и отправка результата в Окси</small></span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <div class="activity-group">
+        <a class="card" href="grammar/">
+          <span class="icon" aria-hidden="true">⚡</span>
+          <span><strong lang="en">Grammar · MUST / MUSTN’T</strong><small>15 заданий с отправкой результата в Окси</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <div class="share-links" data-share-title="Grammar · MUST / MUSTN’T · Unit 3">
+          <button type="button" aria-controls="share-grammar">Поделиться грамматикой</button>
+          <div class="share-details" id="share-grammar" hidden>
+            <label>Ссылка на грамматику
+              <input type="url" readonly value="https://tatyana2027.github.io/oxford-game-lab/give-me-five-3/unit-3-health/grammar/">
+            </label>
+          </div>
+          <p role="status"></p>
+        </div>
+      </div>
+      <div class="activity-group">
+        <a class="card" href="vocabulary/">
+          <span class="icon" aria-hidden="true">🍎</span>
+          <span><strong lang="en">Vocabulary · Healthy Habits</strong><small>6 фраз, 2 раунда и отправка результата в Окси</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <div class="share-links" data-share-title="Vocabulary · Healthy Habits · Unit 3">
+          <button type="button" aria-controls="share-vocabulary">Поделиться лексикой</button>
+          <div class="share-details" id="share-vocabulary" hidden>
+            <label>Ссылка на лексику
+              <input type="url" readonly value="https://tatyana2027.github.io/oxford-game-lab/give-me-five-3/unit-3-health/vocabulary/">
+            </label>
+          </div>
+          <p role="status"></p>
+        </div>
+      </div>
     </nav>
   </main>
 </body>
