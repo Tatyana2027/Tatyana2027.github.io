@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practise describing clothes and choosing between the Present Simple and Present Continuous.">
+  <link rel="canonical" href="https://tatyana2027.github.io/oxford-game-lab/get-involved-a2/no-uniform-day/">
+  <title>No Uniform Day — What’s Your Style? · Oxford Game Lab</title>
+  <link rel="stylesheet" href="../../lab.css">
+  <link rel="stylesheet" href="../../share.css">
+  <link rel="stylesheet" href="lesson.css">
+  <script src="../../share.js" defer></script>
+  <script src="questions.js" defer></script>
+  <script src="lesson.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../">← Back to Oxford Games Lab</a>
+    <header class="hero magazine">
+      <div>
+        <p>Get Involved A2</p>
+        <h1>NO<br>UNIFORM<br>DAY</h1>
+        <p class="subtitle">What’s your style?</p>
+      </div>
+      <img src="photos/casual.jpg" alt="" width="420" height="420">
+    </header>
+
+    <section id="home" class="panel" aria-labelledby="home-title">
+      <h2 id="home-title" tabindex="-1">Describing Clothes &amp; Present Tenses</h2>
+      <form id="start">
+        <label for="student">First name and surname</label>
+        <input id="student" autocomplete="name" maxlength="80" required placeholder="e.g. Alex Green">
+        <p class="hint">Pick any challenge. Finish all three to send your results.</p>
+        <div class="block-list" id="block-list"></div>
+      </form>
+    </section>
+
+    <section id="guide" class="panel" aria-labelledby="guide-title" hidden>
+      <h2 id="guide-title" tabindex="-1" lang="ru">Памятка перед Grammar Challenge</h2>
+      <div class="tense-grid">
+        <div>
+          <h3>Present Simple</h3>
+          <p lang="ru">Привычки, регулярные действия, предпочтения и факты.</p>
+          <p>I usually <b>wear</b> baggy jeans.<br>She <b>likes</b> comfortable clothes.</p>
+          <p class="model">What <b>do you usually wear</b>?</p>
+          <p lang="ru">Что ты обычно носишь?</p>
+        </div>
+        <div>
+          <h3>Present Continuous</h3>
+          <p lang="ru">Действия сейчас и временные ситуации.</p>
+          <p>I<b>’m wearing</b> a smart jacket today.<br>She<b>’s trying on</b> a new dress at the moment.</p>
+          <p class="model">What <b>are you wearing</b> today?</p>
+          <p lang="ru">Что на тебе сегодня?</p>
+        </div>
+      </div>
+      <button id="begin-grammar" class="primary" type="button">Start Grammar Challenge</button>
+    </section>
+
+    <section id="challenge" class="panel" aria-labelledby="block-title" hidden>
+      <h2 id="block-title"></h2>
+      <p class="hint" id="progress-label"></p>
+      <progress id="progress" aria-label="Challenge progress"></progress>
+      <p id="instruction" class="instruction"></p>
+      <img id="question-photo" width="420" height="420" alt="" hidden>
+      <h3 id="prompt" tabindex="-1"></h3>
+      <form id="answer-form" hidden>
+        <label for="answer">Type the missing words</label>
+        <div class="actions">
+          <input id="answer" required maxlength="100" autocomplete="off" spellcheck="false">
+          <button type="submit" class="primary">Check</button>
+        </div>
+      </form>
+      <div id="options" class="options"></div>
+      <p id="feedback" aria-live="polite"></p>
+      <div class="actions">
+        <button id="next" type="button" class="primary" hidden>Next</button>
+        <button type="button" data-home>All challenges</button>
+      </div>
+    </section>
+
+    <section id="results" class="panel" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" tabindex="-1">Your results</h2>
+      <div id="scores"></div>
+      <p id="mistakes"></p>
+      <div class="actions">
+        <button id="send" class="primary" type="button">Submit my results <span lang="ru">— Отправить на проверку</span></button>
+        <button id="again" type="button">Play again</button>
+        <button id="more" type="button" data-home>More challenges</button>
+      </div>
+      <p id="submission-status" role="status" lang="ru"></p>
+    </section>
+
+    <footer class="share-links" data-share-title="No Uniform Day — What’s Your Style?">
+      <button type="button" aria-controls="share-details">Share this lesson</button>
+      <button id="copy" type="button" aria-controls="share-details">Copy link</button>
+      <div id="share-details" class="share-details" hidden>
+        <label>Direct lesson link
+          <input type="url" readonly value="https://tatyana2027.github.io/oxford-game-lab/get-involved-a2/no-uniform-day/">
+        </label>
+      </div>
+      <p role="status"></p>
+    </footer>
+  </main>
+</body>
+</html>
