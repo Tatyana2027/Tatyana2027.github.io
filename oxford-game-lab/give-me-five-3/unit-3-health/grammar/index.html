@@ -167,10 +167,10 @@
       <p class="result-number" id="result-number"></p>
       <p id="first-try"></p>
       <form class="submission" id="submission">
-        <label for="student-code">Код, если его дал учитель</label>
-        <input id="student-code" type="text" inputmode="numeric" pattern="[0-9]{3,8}"
-          maxlength="8" autocomplete="off" placeholder="Например, 304" title="От 3 до 8 цифр">
-        <button class="primary" id="send-result" type="submit">Отправить на проверку</button>
+        <label for="student-name">Твоё имя</label>
+        <input id="student-name" type="text" maxlength="40" autocomplete="given-name"
+          autocapitalize="words" pattern=".*\S.*" required>
+        <button class="primary" id="send-result" type="submit">Я сделал</button>
         <p id="submission-status" role="status" aria-atomic="true"></p>
       </form>
       <button class="again" id="again" type="button" lang="en">↻ Play again</button>
@@ -203,7 +203,7 @@
     const feedback = byId('feedback');
     const next = byId('next');
     const submission = byId('submission');
-    const studentCode = byId('student-code');
+    const studentName = byId('student-name');
     const sendResult = byId('send-result');
     const submissionStatus = byId('submission-status');
     const again = byId('again');
@@ -242,7 +242,7 @@
       correct = 0;
       firstTry = 0;
       submission.reset();
-      studentCode.disabled = false;
+      studentName.disabled = false;
       sendResult.disabled = false;
       submissionStatus.textContent = '';
       intro.hidden = true;
@@ -305,16 +305,18 @@
     submission.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (result.hidden || sendResult.disabled) return;
+      const name = studentName.value.trim();
+      if (!name) return;
 
       const url = new URL('https://functions.yandexcloud.net/d4e6a8hb8dpme19oj6i2');
       url.search = new URLSearchParams({
         a: 'home-done',
         l: `gmf3-Unit 3 Health · MUST / MUSTN’T · с 1-й попытки ${firstTry}/${questions.length}`,
-        n: studentCode.value ? `код ${studentCode.value}` : 'без кода'
+        n: name
       });
 
       sendResult.disabled = true;
-      studentCode.disabled = true;
+      studentName.disabled = true;
       again.disabled = true;
       submissionStatus.textContent = 'Отправляем результат…';
       const controller = new AbortController();
@@ -326,7 +328,7 @@
       } catch {
         submissionStatus.textContent = 'Не удалось подтвердить отправку. Можно попробовать ещё раз.';
         sendResult.disabled = false;
-        studentCode.disabled = false;
+        studentName.disabled = false;
       } finally {
         clearTimeout(timeout);
         again.disabled = false;
