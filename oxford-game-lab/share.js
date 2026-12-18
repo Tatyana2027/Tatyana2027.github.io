@@ -11,7 +11,7 @@ shareButton.addEventListener('click', async () => {
 
   if (navigator.share) {
     try {
-      await navigator.share({ title: document.title, url });
+      await navigator.share({ title: shareLinks.dataset.shareTitle || document.title, url });
       return;
     } catch (error) {
       if (error.name === 'AbortError') return;
