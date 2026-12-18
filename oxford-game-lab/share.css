@@ -1,0 +1,36 @@
+.share-links {
+  margin-block: 12px;
+}
+.share-links button {
+  min-height: 46px;
+  padding: .55rem .9rem;
+  border: 2px solid #d5c7f7;
+  border-radius: 12px;
+  background: #fff;
+  color: #43209e;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.share-links button:hover { border-color: #5228c6; }
+.share-links button:focus-visible, .share-links input:focus-visible {
+  outline: 3px solid #aa5700;
+  outline-offset: 3px;
+}
+.share-links input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: .5rem;
+  border: 1px solid #b9a8db;
+  border-radius: 8px;
+  color: #221548;
+  background: white;
+  font: inherit;
+}
+.share-links p {
+  margin: .35rem 0 0;
+  color: #43209e;
+  font-size: .92rem;
+}
