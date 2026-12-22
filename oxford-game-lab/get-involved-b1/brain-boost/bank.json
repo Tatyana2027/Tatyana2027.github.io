@@ -1,0 +1,357 @@
+{
+  "pilot": true,
+  "items": [
+    {
+      "id": "demo-v001",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "afford"
+      ],
+      "prompt": "To have enough money to buy something",
+      "hint": "I can't ___ a new bike.",
+      "translation": "позволить себе",
+      "sentenceRu": "Я не могу позволить себе новый велосипед.",
+      "context": "Can we ___ the concert tickets?"
+    },
+    {
+      "id": "demo-v002",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "crowded"
+      ],
+      "prompt": "Full of people",
+      "hint": "The bus was so ___ that I had to stand.",
+      "translation": "переполненный",
+      "sentenceRu": "Автобус был переполнен, и мне пришлось стоять.",
+      "context": "The beach gets ___ in summer."
+    },
+    {
+      "id": "demo-v003",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "look after"
+      ],
+      "prompt": "To take care of someone",
+      "hint": "Can you ___ my little brother?",
+      "translation": "присматривать",
+      "sentenceRu": "Можешь присмотреть за моим младшим братом?",
+      "context": "Who will ___ the puppy while we travel?"
+    },
+    {
+      "id": "demo-v004",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "receipt"
+      ],
+      "prompt": "A piece of paper showing what you paid",
+      "hint": "Keep the ___ in case you return the jeans.",
+      "translation": "чек",
+      "sentenceRu": "Сохрани чек на случай возврата джинсов.",
+      "context": "The cashier printed my ___."
+    },
+    {
+      "id": "demo-v005",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "proud"
+      ],
+      "prompt": "Feeling pleased about an achievement",
+      "hint": "I'm ___ of my team.",
+      "translation": "гордый",
+      "sentenceRu": "Я горжусь своей командой.",
+      "context": "Winning the race made her feel ___."
+    },
+    {
+      "id": "demo-v006",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "borrow"
+      ],
+      "prompt": "To take something and give it back later",
+      "hint": "May I ___ your pen?",
+      "translation": "взять взаймы",
+      "sentenceRu": "Можно взять твою ручку?",
+      "context": "You can ___ books from the library."
+    },
+    {
+      "id": "demo-v007",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "journey"
+      ],
+      "prompt": "The act of travelling from one place to another",
+      "hint": "The train ___ took six hours.",
+      "translation": "поездка",
+      "sentenceRu": "Поездка на поезде заняла шесть часов.",
+      "context": "Our ___ across the desert began at dawn."
+    },
+    {
+      "id": "demo-v008",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "give up"
+      ],
+      "prompt": "To stop trying",
+      "hint": "Don't ___ when things get hard.",
+      "translation": "сдаваться",
+      "sentenceRu": "Не сдавайся, когда трудно.",
+      "context": "After three attempts I wanted to ___."
+    },
+    {
+      "id": "demo-v009",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "reliable"
+      ],
+      "prompt": "Someone you can always depend on",
+      "hint": "She's a ___ friend who keeps her promises.",
+      "translation": "надёжный",
+      "sentenceRu": "Она надёжная подруга и держит слово.",
+      "context": "We need a ___ babysitter who arrives on time."
+    },
+    {
+      "id": "demo-v010",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "waste"
+      ],
+      "prompt": "To use something badly or unnecessarily",
+      "hint": "Don't ___ water.",
+      "translation": "тратить впустую",
+      "sentenceRu": "Не расходуй воду зря.",
+      "context": "Let's not ___ time arguing."
+    },
+    {
+      "id": "demo-v011",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "neighbourhood"
+      ],
+      "prompt": "The area around your home",
+      "hint": "There are two parks in my ___.",
+      "translation": "район",
+      "sentenceRu": "В моём районе два парка.",
+      "context": "Everyone in our ___ knows this street."
+    },
+    {
+      "id": "demo-v012",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "take part"
+      ],
+      "prompt": "To join in an activity",
+      "hint": "Will you ___ in the quiz?",
+      "translation": "участвовать",
+      "sentenceRu": "Ты будешь участвовать в викторине?",
+      "context": "Six schools will ___ in the festival."
+    },
+    {
+      "id": "demo-v013",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "injury"
+      ],
+      "prompt": "Physical harm to your body",
+      "hint": "A knee ___ kept him off the pitch.",
+      "translation": "травма",
+      "sentenceRu": "Из-за травмы колена он не вышел на поле.",
+      "context": "She recovered from a shoulder ___."
+    },
+    {
+      "id": "demo-v014",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "exhausted"
+      ],
+      "prompt": "Extremely tired",
+      "hint": "I was ___ after the marathon.",
+      "translation": "измотанный",
+      "sentenceRu": "После марафона я был без сил.",
+      "context": "We felt ___ after walking all day."
+    },
+    {
+      "id": "demo-v015",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "improve"
+      ],
+      "prompt": "To make something better",
+      "hint": "Reading can ___ your spelling.",
+      "translation": "улучшить",
+      "sentenceRu": "Чтение может улучшить твою орфографию.",
+      "context": "Daily practice will ___ your skills."
+    },
+    {
+      "id": "demo-v016",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "find out"
+      ],
+      "prompt": "To discover a fact",
+      "hint": "Let's ___ when the shop opens.",
+      "translation": "выяснить",
+      "sentenceRu": "Давай выясним, когда открывается магазин.",
+      "context": "How can I ___ who won?"
+    },
+    {
+      "id": "demo-v017",
+      "kind": "Vocabulary",
+      "block": 1,
+      "answers": [
+        "deadline"
+      ],
+      "prompt": "The latest time to finish a task",
+      "hint": "The ___ for our project is Friday.",
+      "translation": "крайний срок",
+      "sentenceRu": "Проект нужно сдать до пятницы.",
+      "context": "We worked late to meet the ___."
+    },
+    {
+      "id": "demo-g001",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "have known"
+      ],
+      "prompt": "I ___ her since 2020.",
+      "format": "Multiple choice",
+      "rule": "Use the present perfect for a state that began in the past and continues now.",
+      "options": [
+        "know",
+        "knew",
+        "have known"
+      ]
+    },
+    {
+      "id": "demo-g002",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "will stay",
+        "'ll stay"
+      ],
+      "prompt": "If it rains tomorrow, we ___ (stay) home.",
+      "format": "Complete the sentence",
+      "rule": "Use will + base verb in the result clause of the first conditional.",
+      "options": null
+    },
+    {
+      "id": "demo-g003",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "He doesn't like tea",
+        "He does not like tea"
+      ],
+      "prompt": "He doesn't likes tea.",
+      "format": "Correct the mistake",
+      "rule": "After does not, use the base form of the verb.",
+      "options": null
+    },
+    {
+      "id": "demo-g004",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "Where did she go?"
+      ],
+      "prompt": "Ask about the place. She went to Rome.",
+      "format": "Make a question",
+      "rule": "Use where + did + subject + base verb for a past simple question.",
+      "options": null
+    },
+    {
+      "id": "demo-g005",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "aren't they",
+        "are they not"
+      ],
+      "prompt": "They are ready, ___?",
+      "format": "Complete the tag",
+      "rule": "A positive statement with are takes a negative tag with the same subject pronoun.",
+      "options": null
+    },
+    {
+      "id": "demo-g006",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "swimming"
+      ],
+      "prompt": "I enjoy ___ (swim).",
+      "format": "Gerund or infinitive",
+      "rule": "Enjoy takes a verb ending in -ing.",
+      "options": null
+    },
+    {
+      "id": "demo-g007",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "heavier"
+      ],
+      "prompt": "This bag is ___ than mine.",
+      "format": "Multiple choice",
+      "rule": "For adjectives ending in consonant + y, change y to i and add -er.",
+      "options": [
+        "heavy",
+        "heavier",
+        "heaviest"
+      ]
+    },
+    {
+      "id": "demo-g008",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "was reading"
+      ],
+      "prompt": "At eight last night I ___ (read). Use the past continuous.",
+      "format": "Complete the sentence",
+      "rule": "Use was or were + the -ing form for an action in progress at a past time.",
+      "options": null
+    },
+    {
+      "id": "demo-g009",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "to leave"
+      ],
+      "prompt": "We decided ___ (leave) early.",
+      "format": "Gerund or infinitive",
+      "rule": "Decide takes the infinitive with to.",
+      "options": null
+    },
+    {
+      "id": "demo-g010",
+      "kind": "Grammar",
+      "block": 1,
+      "answers": [
+        "You must wear a helmet."
+      ],
+      "prompt": "You must to wear a helmet.",
+      "format": "Correct the mistake",
+      "rule": "Use the base verb without to after must.",
+      "options": null
+    }
+  ]
+}
