@@ -43,7 +43,7 @@ function home() {
        i,
      ) => `<section class="panel stack"><div class="row"><h2>${kind} Boost</h2>
  ${i ? "" : `<select aria-label="Vocabulary mode">${modes.map((m) => `<option>${m}</option>`).join("")}</select>`}</div>
- <div class="row">${[...new Set(pool(kind).map((q) => q.block))].map((b) => `<button class="${i ? "mint" : "primary"}" data-key="${i}-${b}">Block ${b} · ${pool(kind).filter((q) => q.block === b).length}</button>`).join("")}</div></section>`,
+ <div class="blocks">${[...new Set(pool(kind).map((q) => q.block))].map((b) => `<button class="${i ? "mint" : "primary"}" data-key="${i}-${b}">Block ${b}<small>${pool(kind).filter((q) => q.block === b).length} ${i ? "tasks" : "words"}</small></button>`).join("")}</div></section>`,
    )
    .join("")}
  <div class="panel stack"><button class="primary" data-key="mixed">⚡ Final Mixed Challenge</button></div>`;
@@ -52,7 +52,13 @@ function home() {
     .forEach(
       (btn) =>
         (btn.onclick = () =>
-          openBlock(btn.dataset.key + "-" + $("select").selectedIndex)),
+          openBlock(
+            btn.dataset.key +
+              "-" +
+              (btn.dataset.key.startsWith("0-")
+                ? $("select").selectedIndex
+                : 0),
+          )),
     );
 }
 function openBlock(key) {
@@ -70,7 +76,19 @@ function openBlock(key) {
   link("#" + key);
   start(block);
 }
+let attempt;
 function start(list) {
+  attempt = {
+    attempt_id:
+      typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+            b.toString(16).padStart(2, "0"),
+          ).join(""),
+    started_at: new Date().toISOString(),
+    exercise_id: location.hash.slice(1),
+    previous_attempt_id: list !== block ? attempt?.attempt_id : undefined,
+  };
   retry = list !== block;
   queue = shuffle(list);
   log = [];
@@ -78,6 +96,7 @@ function start(list) {
   render();
 }
 function header() {
+  window.scrollTo(0, 0);
   app.innerHTML = `<div class="bar"><button id="home">← Blocks</button><span>★ ${log.filter((x) => x.ok).length * 10} pts</span><span>🔥 ${streak}</span></div>
  <strong>${title}${retry ? " · Review" : ""}</strong>
  <progress aria-label="Completed" value="${log.length}" max="${queue.length}"></progress>
@@ -92,12 +111,30 @@ function record(q, value, hint) {
   best = Math.max(best, streak);
   return ok;
 }
+function completedSentence(q, value) {
+  const sentence = mode === "Gap filling" ? q.context : q.hint;
+  const word =
+    q.answers
+      .slice(0, 2)
+      .find(
+        (a) =>
+          norm(a) === norm(value) &&
+          !a.includes("/") &&
+          q.headword?.includes("/"),
+      ) || q.answers[0];
+  if (sentence.split("___").length === 3) {
+    const [verb, , prep] = q.answers[0].split(" ");
+    return sentence.replace("___", verb).replace("___", prep);
+  }
+  return sentence.replace(/_+/, word);
+}
 function render() {
   if (log.length === queue.length) return finish();
   if (mode === "Matching") return match();
   const q = queue[log.length],
     task = header();
   const gap = mode === "Gap filling";
+  const fields = q.fields || (gap ? q.context.match(/_+/g).length : 1);
   const choices =
     mode === "Multiple choice"
       ? [
@@ -109,6 +146,7 @@ function render() {
         ].map((x) => x.answers[0])
       : q.options;
   task.innerHTML = `<small>${log.length + 1} / ${queue.length}　·　${esc(q.format || mode)}</small>
+ ${q.instruction ? "<strong>" + esc(q.instruction) + "</strong>" : ""}
  <h2>${esc(gap ? q.context : q.prompt)}</h2>
  ${q.hint && !choices ? '<button id="hint">Show a Hint</button>' : ""}
  <form>${
@@ -116,7 +154,11 @@ function render() {
      ? shuffle(choices)
          .map((a) => `<button type="button">${esc(a)}</button>`)
          .join("")
-     : '<input aria-label="Your answer" placeholder="Your answer" required autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary">Check answer</button>'
+     : Array.from(
+         { length: fields },
+         (_, i) =>
+           `<input aria-label="Answer ${i + 1}" placeholder="${fields > 1 ? "Gap " + (i + 1) : "Your answer"}" required autocomplete="off" autocapitalize="off" spellcheck="false">`,
+       ).join("") + '<button class="primary">Check answer</button>'
  }</form>`;
   let hinted = false;
   if ($("#hint"))
@@ -136,7 +178,10 @@ function render() {
   }
   form.onsubmit = (e) => {
     e.preventDefault();
-    check(form.querySelector("input").value);
+    const parts = [...form.querySelectorAll("input")].map((el) =>
+      el.value.trim(),
+    );
+    if (parts.length && parts.every(Boolean)) check(parts.join(" / "));
   };
   if (choices)
     form
@@ -150,8 +195,8 @@ function feedback(rows) {
     rows
       .map(
         ({ q, value, ok }) => `
- <div class="${ok ? "good" : "bad"}">${ok ? "✓ Correct · +10" : "Your answer · " + esc(value)}<h3>${esc(q.answers[0])}</h3>
- ${esc(q.rule || q.hint.replace(/_+/, q.answers[0]))}
+ <div class="${ok ? "good" : "bad"}">${ok ? "✓ Correct · +10" : "Your answer · " + esc(value)}<h3>${esc(q.headword || q.key || q.answers[0])}</h3>
+ ${esc(q.rule || completedSentence(q, ok ? value : ""))}
  ${q.translation ? `<details lang="ru"><summary>Перевод</summary>${esc(q.translation)} · ${esc(q.sentenceRu)}</details>` : ""}</div>`,
       )
       .join("") +
@@ -162,6 +207,7 @@ function feedback(rows) {
   $(".bar span:last-child").textContent = "🔥 " + streak;
   $("progress").value = log.length;
   $("#next").onclick = render;
+  task.querySelector(".good,.bad").scrollIntoView({ block: "nearest" });
 }
 function match() {
   const task = header(),
@@ -229,6 +275,15 @@ function finish() {
       group = form.group.value.trim();
     if (!n || !group || form.student.disabled) return;
     const report = {
+      ...attempt,
+      version: bank.version,
+      course_id: "get-involved-b1",
+      lesson_id: "brain-boost",
+      status: "completed",
+      submitted_at: new Date().toISOString(),
+      points: correct * 10,
+      best_streak: best,
+      hinted_ids: log.filter((x) => x.hint).map((x) => x.q.id),
       course: "Get Involved B1",
       module: "Brain Boost",
       pilot: bank.pilot,
@@ -261,7 +316,7 @@ function finish() {
         referrerPolicy: "no-referrer",
         signal: AbortSignal.timeout(12000),
       });
-      if (!res.ok || !(await res.json()).ok) throw Error();
+      if (!res.ok || (await res.json()).ok !== true) throw Error();
       status.textContent = "Results received!";
     } catch {
       status.textContent =

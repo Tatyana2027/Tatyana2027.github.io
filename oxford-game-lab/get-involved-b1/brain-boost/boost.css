@@ -122,3 +122,33 @@ details {
 #app {
   overflow-wrap: anywhere;
 }
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.blocks small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 3px;
+}
+#task h2,
+#task h3 {
+  white-space: pre-line;
+}
+#task h3 {
+  margin: 0.5rem 0;
+}
+#task button {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#task form {
+  min-width: 0;
+}
+@media (max-width: 540px) {
+  .blocks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

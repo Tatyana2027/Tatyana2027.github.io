@@ -1,357 +1,3278 @@
 {
-  "pilot": true,
+  "version": 1,
+  "pilot": false,
+  "decks": {
+    "v": {
+      "filename": "OXFORD_B1_15_Minute_Brain_Boost.pptx",
+      "sha256": "cb9415900788ce7977bd2a84837c13c80734e10754cb7c3e2591d3009716dfc9"
+    },
+    "g": {
+      "filename": "OXFORD_B1_Grammar_Brain_Boost.pptx",
+      "sha256": "1993e633a0fb6dd5ff176a298124b77c592e35beff9949a35b6b60430ae16169"
+    }
+  },
   "items": [
     {
-      "id": "demo-v001",
+      "id": "bb-v001",
       "kind": "Vocabulary",
       "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 3,
+        "number": 1
+      },
+      "prompt": "Easy to remember because it was special or unusual.",
+      "hint": "Our trip to the mountains was truly ___. I still remember every detail.",
+      "headword": "memorable",
       "answers": [
-        "afford"
+        "memorable"
       ],
-      "prompt": "To have enough money to buy something",
-      "hint": "I can't ___ a new bike.",
-      "translation": "позволить себе",
-      "sentenceRu": "Я не могу позволить себе новый велосипед.",
-      "context": "Can we ___ the concert tickets?"
+      "context": "Seeing a whale made our holiday especially ___."
     },
     {
-      "id": "demo-v002",
+      "id": "bb-v002",
       "kind": "Vocabulary",
       "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 4,
+        "number": 2
+      },
+      "prompt": "Wanting more food, money or things than you need or than is fair.",
+      "hint": "Don't be so ___! Leave some pizza for the others.",
+      "headword": "greedy",
       "answers": [
-        "crowded"
+        "greedy"
       ],
-      "prompt": "Full of people",
-      "hint": "The bus was so ___ that I had to stand.",
-      "translation": "переполненный",
-      "sentenceRu": "Автобус был переполнен, и мне пришлось стоять.",
-      "context": "The beach gets ___ in summer."
+      "context": "Taking all the cake for yourself is ___."
     },
     {
-      "id": "demo-v003",
+      "id": "bb-v003",
       "kind": "Vocabulary",
       "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 5,
+        "number": 3
+      },
+      "prompt": "Made with good materials and meeting a high standard.",
+      "hint": "The bag is of ___: even after three years, the fabric and zips are perfect.",
+      "headword": "high quality",
       "answers": [
-        "look after"
+        "high quality",
+        "high-quality"
       ],
-      "prompt": "To take care of someone",
-      "hint": "Can you ___ my little brother?",
-      "translation": "присматривать",
-      "sentenceRu": "Можешь присмотреть за моим младшим братом?",
-      "context": "Who will ___ the puppy while we travel?"
+      "context": "These boots are of ___ and should last years."
     },
     {
-      "id": "demo-v004",
+      "id": "bb-v004",
       "kind": "Vocabulary",
       "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 6,
+        "number": 4
+      },
+      "prompt": "Enjoying being with other people and being willing to meet or talk to them.",
+      "hint": "Unlike her shy brother, Mia is ___ and loves meeting new people.",
+      "headword": "sociable / outgoing",
       "answers": [
-        "receipt"
+        "sociable",
+        "outgoing",
+        "sociable / outgoing"
       ],
-      "prompt": "A piece of paper showing what you paid",
-      "hint": "Keep the ___ in case you return the jeans.",
-      "translation": "чек",
-      "sentenceRu": "Сохрани чек на случай возврата джинсов.",
-      "context": "The cashier printed my ___."
+      "context": "Our new neighbour is ___ and chats to everyone."
     },
     {
-      "id": "demo-v005",
+      "id": "bb-v005",
       "kind": "Vocabulary",
       "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 7,
+        "number": 5
+      },
+      "prompt": "To carry out a test to find out what happens under particular conditions.",
+      "hint": "To test which fabric absorbs water fastest, we need to ___.",
+      "headword": "do an experiment",
       "answers": [
-        "proud"
+        "do an experiment"
       ],
-      "prompt": "Feeling pleased about an achievement",
-      "hint": "I'm ___ of my team.",
-      "translation": "гордый",
-      "sentenceRu": "Я горжусь своей командой.",
-      "context": "Winning the race made her feel ___."
+      "context": "Let's ___ to see which material keeps ice cold."
     },
     {
-      "id": "demo-v006",
+      "id": "bb-v006",
       "kind": "Vocabulary",
       "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 8,
+        "number": 6
+      },
+      "prompt": "Willing to try new, exciting or unusual things.",
+      "hint": "My ___ cousin loves trying extreme sports and exploring new places.",
+      "headword": "adventurous",
       "answers": [
-        "borrow"
+        "adventurous"
       ],
-      "prompt": "To take something and give it back later",
-      "hint": "May I ___ your pen?",
-      "translation": "взять взаймы",
-      "sentenceRu": "Можно взять твою ручку?",
-      "context": "You can ___ books from the library."
+      "context": "My ___ cousin wants to explore a cave."
     },
     {
-      "id": "demo-v007",
+      "id": "bb-v007",
       "kind": "Vocabulary",
       "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 9,
+        "number": 7
+      },
+      "prompt": "To get ready for something.",
+      "hint": "We need to ___ tomorrow's exam, so let's revise tonight.",
+      "headword": "prepare for",
       "answers": [
-        "journey"
+        "prepare for"
       ],
-      "prompt": "The act of travelling from one place to another",
-      "hint": "The train ___ took six hours.",
-      "translation": "поездка",
-      "sentenceRu": "Поездка на поезде заняла шесть часов.",
-      "context": "Our ___ across the desert began at dawn."
+      "context": "We need to ___ the debate by reading both articles."
     },
     {
-      "id": "demo-v008",
+      "id": "bb-v008",
       "kind": "Vocabulary",
       "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 10,
+        "number": 8
+      },
+      "prompt": "Costing a lot of money.",
+      "hint": "This laptop costs £2,000. It's far too ___ for me.",
+      "headword": "expensive",
       "answers": [
-        "give up"
+        "expensive"
       ],
-      "prompt": "To stop trying",
-      "hint": "Don't ___ when things get hard.",
-      "translation": "сдаваться",
-      "sentenceRu": "Не сдавайся, когда трудно.",
-      "context": "After three attempts I wanted to ___."
+      "context": "That watch is too ___ for my budget."
     },
     {
-      "id": "demo-v009",
+      "id": "bb-v009",
       "kind": "Vocabulary",
       "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 11,
+        "number": 9
+      },
+      "prompt": "Generally steady in the way you feel or react, without sudden changes.",
+      "hint": "Even under pressure, his mood remains fairly ___.",
+      "headword": "stable",
+      "answers": [
+        "stable"
+      ],
+      "context": "The table is ___ now and no longer shakes."
+    },
+    {
+      "id": "bb-v010",
+      "kind": "Vocabulary",
+      "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 12,
+        "number": 10
+      },
+      "prompt": "To give money to buy or use something.",
+      "hint": "I have to ___ the concert tickets with my own money.",
+      "headword": "pay for",
+      "answers": [
+        "pay for"
+      ],
+      "context": "Did you ___ the tickets by card?"
+    },
+    {
+      "id": "bb-v011",
+      "kind": "Vocabulary",
+      "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 13,
+        "number": 11
+      },
+      "prompt": "Very unkind, often in a way that hurts other people’s feelings.",
+      "hint": "That was a really ___ comment. It made her cry.",
+      "headword": "nasty",
+      "answers": [
+        "nasty"
+      ],
+      "context": "It was ___ of him to laugh at my mistake."
+    },
+    {
+      "id": "bb-v012",
+      "kind": "Vocabulary",
+      "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 14,
+        "number": 12
+      },
+      "prompt": "Worried about something.",
+      "hint": "I'm ___ my friend's health because she's been ill for weeks.",
+      "headword": "concerned about",
+      "answers": [
+        "concerned about"
+      ],
+      "context": "The coach is ___ our lack of sleep.",
+      "translation": "обеспокоен чем-либо",
+      "sentenceRu": "Я беспокоюсь о здоровье подруги, потому что она болеет уже несколько недель."
+    },
+    {
+      "id": "bb-v013",
+      "kind": "Vocabulary",
+      "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 15,
+        "number": 13
+      },
+      "prompt": "Always trying to win or do better than other people.",
+      "hint": "He's so ___ that he hates losing even a friendly game.",
+      "headword": "competitive",
+      "answers": [
+        "competitive"
+      ],
+      "context": "Sam is so ___ that even a friendly race matters."
+    },
+    {
+      "id": "bb-v014",
+      "kind": "Vocabulary",
+      "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 16,
+        "number": 14
+      },
+      "prompt": "Willing to work hard for something and not give up.",
+      "hint": "She's ___ improving her English and practises every day.",
+      "headword": "committed to",
+      "answers": [
+        "committed to"
+      ],
+      "context": "Our club is ___ making sport free for everyone.",
+      "translation": "быть преданным цели, быть настроенным на что-либо",
+      "sentenceRu": "Она всерьёз настроена улучшить английский и занимается каждый день."
+    },
+    {
+      "id": "bb-v015",
+      "kind": "Vocabulary",
+      "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 17,
+        "number": 15
+      },
+      "prompt": "Unhappy because someone has something you want, or worried they may take someone’s attention away from you.",
+      "hint": "He felt ___ when his best friend started spending time with another boy.",
+      "headword": "jealous",
+      "answers": [
+        "jealous"
+      ],
+      "context": "I felt ___ when my sister got a new phone."
+    },
+    {
+      "id": "bb-v016",
+      "kind": "Vocabulary",
+      "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 18,
+        "number": 16
+      },
+      "prompt": "The habit of doing something regularly over time.",
+      "hint": "Ten minutes of practice every day is better than one long session a month. The key is ___.",
+      "headword": "consistency",
+      "answers": [
+        "consistency"
+      ],
+      "context": "Practising every day takes ___.",
+      "translation": "регулярность, последовательность",
+      "sentenceRu": "Десять минут занятий каждый день лучше одного долгого занятия в месяц. Главное — регулярность."
+    },
+    {
+      "id": "bb-v017",
+      "kind": "Vocabulary",
+      "block": 1,
+      "source": {
+        "deck": "v",
+        "slide": 19,
+        "number": 17
+      },
+      "prompt": "To cause a particular outcome. (r… + preposition)",
+      "hint": "Too much screen time can ___ sleeping problems. (r… + preposition)",
+      "headword": "result in",
+      "answers": [
+        "result in"
+      ],
+      "context": "Missing a deadline can ___ a lower mark.",
+      "translation": "приводить к результату",
+      "sentenceRu": "Слишком много времени перед экраном может привести к проблемам со сном."
+    },
+    {
+      "id": "bb-v018",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 20,
+        "number": 18
+      },
+      "prompt": "To feel that someone or something is important to you.",
+      "hint": "I really ___ the environment, so I try to waste less.",
+      "headword": "care about",
+      "answers": [
+        "care about"
+      ],
+      "context": "I really ___ what happens to our local park.",
+      "translation": "заботиться о, переживать за",
+      "sentenceRu": "Мне небезразлична окружающая среда, поэтому я стараюсь меньше выбрасывать."
+    },
+    {
+      "id": "bb-v019",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 21,
+        "number": 19
+      },
+      "prompt": "To think of a way to solve a problem.",
+      "hint": "The team needs to ___ to the problem of heavy school bags.",
+      "headword": "come up with a solution",
+      "answers": [
+        "come up with a solution"
+      ],
+      "context": "We must ___ before the water runs out.",
+      "translation": "придумать решение",
+      "sentenceRu": "Команде нужно придумать решение проблемы тяжёлых школьных рюкзаков."
+    },
+    {
+      "id": "bb-v020",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 22,
+        "number": 20
+      },
+      "prompt": "Interest or notice you give someone.",
+      "hint": "Please pay ___ to the instructions before starting the game.",
+      "headword": "attention",
+      "answers": [
+        "attention"
+      ],
+      "context": "Please pay ___ to the safety instructions."
+    },
+    {
+      "id": "bb-v021",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 23,
+        "number": 21
+      },
+      "prompt": "To say strongly that something must happen.",
+      "hint": "My parents ___ meeting my friends before I go away with them.",
+      "headword": "insist on",
+      "answers": [
+        "insist on"
+      ],
+      "context": "My parents ___ helmets, even for short rides.",
+      "translation": "настаивать на",
+      "sentenceRu": "Мои родители настаивают на том, чтобы познакомиться с моими друзьями до нашей совместной поездки."
+    },
+    {
+      "id": "bb-v022",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 24,
+        "number": 22
+      },
+      "prompt": "Using new ideas, methods or designs.",
+      "hint": "The phone has an ___ folding screen unlike any other model.",
+      "headword": "innovative",
+      "answers": [
+        "innovative"
+      ],
+      "context": "The award went to an ___ design for solar windows."
+    },
+    {
+      "id": "bb-v023",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 25,
+        "number": 23
+      },
+      "prompt": "To have a health problem or unpleasant condition.",
+      "hint": "Many teenagers ___ anxiety before important exams.",
+      "headword": "suffer from",
+      "answers": [
+        "suffer from"
+      ],
+      "context": "Some runners ___ knee pain after long races.",
+      "translation": "страдать от",
+      "sentenceRu": "Многие подростки страдают от тревоги перед важными экзаменами."
+    },
+    {
+      "id": "bb-v024",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 26,
+        "number": 24
+      },
+      "prompt": "Willing to share your time, money or things with other people.",
+      "hint": "She's very ___ and often shares her snacks with everyone.",
+      "headword": "generous",
+      "answers": [
+        "generous"
+      ],
+      "context": "It was ___ of you to donate your prize money."
+    },
+    {
+      "id": "bb-v025",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 27,
+        "number": 25
+      },
+      "prompt": "A person who designs and builds machines, structures or systems.",
+      "hint": "The bridge is unsafe, so we need an ___ to redesign it.",
+      "headword": "engineer",
+      "answers": [
+        "engineer"
+      ],
+      "context": "An ___ checked whether the bridge was safe."
+    },
+    {
+      "id": "bb-v026",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 28,
+        "number": 26
+      },
+      "prompt": "To become well or strong again after something difficult.",
+      "hint": "He needs a few days to ___ the flu before returning to school.",
+      "headword": "recover from",
+      "answers": [
+        "recover from"
+      ],
+      "context": "It took weeks to ___ the flu.",
+      "translation": "восстанавливаться после",
+      "sentenceRu": "Ему нужно несколько дней, чтобы восстановиться после гриппа, прежде чем вернуться в школу."
+    },
+    {
+      "id": "bb-v027",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 29,
+        "number": 27
+      },
+      "prompt": "To find out something that was not known before.",
+      "hint": "Scientists hope to ___ new about how the brain works.",
+      "headword": "discover something",
+      "answers": [
+        "discover something"
+      ],
+      "context": "Divers might ___ unexpected in the wreck.",
+      "translation": "обнаружить что-то",
+      "sentenceRu": "Учёные надеются обнаружить что-то новое о работе мозга."
+    },
+    {
+      "id": "bb-v028",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 30,
+        "number": 28
+      },
+      "prompt": "A person or thing different from the general rule.",
+      "hint": "Normally phones are banned, but the teacher made an ___ for an emergency.",
+      "headword": "exception",
+      "answers": [
+        "exception"
+      ],
+      "context": "Everyone must attend, without ___.",
+      "translation": "исключение",
+      "sentenceRu": "Обычно телефоны запрещены, но учитель сделал исключение для экстренной ситуации."
+    },
+    {
+      "id": "bb-v029",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 31,
+        "number": 29
+      },
+      "prompt": "Able to wait or deal with difficulties without getting annoyed.",
+      "hint": "Our teacher is very ___ and explains the rule again without getting angry.",
+      "headword": "patient",
+      "answers": [
+        "patient"
+      ],
+      "context": "Be ___ while the little ones learn."
+    },
+    {
+      "id": "bb-v030",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 32,
+        "number": 30
+      },
+      "prompt": "A person who studies the natural world using experiments and evidence.",
+      "hint": "A ___ uses evidence and experiments to study the natural world.",
+      "headword": "scientist",
+      "answers": [
+        "scientist"
+      ],
+      "context": "A ___ tested the theory in a lab."
+    },
+    {
+      "id": "bb-v031",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 33,
+        "number": 31
+      },
+      "prompt": "Able to do things or make decisions without relying on other people.",
+      "hint": "She's quite ___: she can plan her journey and solve problems on her own.",
+      "headword": "independent",
+      "answers": [
+        "independent"
+      ],
+      "context": "Moving away helped me become more ___."
+    },
+    {
+      "id": "bb-v032",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 34,
+        "number": 32
+      },
+      "prompt": "Useful and convenient in a particular situation.",
+      "hint": "A tiny torch is really ___ when you drop your keys in the dark.",
+      "headword": "handy",
+      "answers": [
+        "handy"
+      ],
+      "context": "A torch is ___ during a power cut.",
+      "translation": "удобный, полезный в конкретной ситуации",
+      "sentenceRu": "Маленький фонарик очень удобен, когда в темноте роняешь ключи."
+    },
+    {
+      "id": "bb-v033",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 35,
+        "number": 33
+      },
+      "prompt": "To decide what you want to achieve.",
+      "hint": "Before starting the challenge, ___: read twenty pages a day.",
+      "headword": "set a goal",
+      "answers": [
+        "set a goal"
+      ],
+      "context": "First, ___ you can reach this month.",
+      "translation": "поставить цель",
+      "sentenceRu": "Перед началом челленджа поставь цель: читать двадцать страниц в день."
+    },
+    {
+      "id": "bb-v034",
+      "kind": "Vocabulary",
+      "block": 2,
+      "source": {
+        "deck": "v",
+        "slide": 36,
+        "number": 34
+      },
+      "prompt": "Designed to be worn on the body.",
+      "hint": "A fitness tracker is a ___ device that you can keep on your wrist.",
+      "headword": "wearable",
+      "answers": [
+        "wearable"
+      ],
+      "context": "This ___ sensor fits around your wrist."
+    },
+    {
+      "id": "bb-v035",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 37,
+        "number": 35
+      },
+      "prompt": "Using good manners and showing respect when you speak or act.",
+      "hint": "It is ___ to say 'please' and 'thank you' when asking for something.",
+      "headword": "polite",
+      "answers": [
+        "polite"
+      ],
+      "context": "It's ___ to thank your host."
+    },
+    {
+      "id": "bb-v036",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 38,
+        "number": 36
+      },
+      "prompt": "Lose emotional control; stop coping.",
+      "hint": "After the terrible news, I felt I might completely ___.",
+      "headword": "fall apart",
+      "answers": [
+        "fall apart"
+      ],
+      "context": "Without glue the model will ___.",
+      "translation": "расклеиться, потерять самообладание",
+      "sentenceRu": "После ужасной новости мне казалось, что я совсем расклеюсь."
+    },
+    {
+      "id": "bb-v037",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 39,
+        "number": 37
+      },
+      "prompt": "To talk about a past habit or situation that is no longer true.",
+      "hint": "I ___ play tennis every weekend, but now I prefer swimming.",
+      "headword": "used to",
+      "answers": [
+        "used to"
+      ],
+      "context": "We ___ live above a bakery, but we moved."
+    },
+    {
+      "id": "bb-v038",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 40,
+        "number": 38
+      },
+      "prompt": "To manage to stop being afraid of something.",
+      "hint": "Public speaking terrified her, but she wanted to ___ and decided to give a speech.",
+      "headword": "overcome a fear",
+      "answers": [
+        "overcome a fear"
+      ],
+      "context": "Climbing lessons helped me ___ of heights.",
+      "translation": "преодолеть страх",
+      "sentenceRu": "Она ужасно боялась публичных выступлений, но захотела преодолеть страх и решила выступить с речью."
+    },
+    {
+      "id": "bb-v039",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 41,
+        "number": 39
+      },
+      "prompt": "Doing something difficult or frightening even when you are afraid.",
+      "hint": "It was ___ of him to speak up even though he was scared.",
+      "headword": "brave",
+      "answers": [
+        "brave"
+      ],
+      "context": "It was ___ to speak up in front of everyone."
+    },
+    {
+      "id": "bb-v040",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 42,
+        "number": 40
+      },
+      "prompt": "To say or feel that you are against something.",
+      "hint": "Some students ___ the new rule because they think it is unfair.",
+      "headword": "object to",
+      "answers": [
+        "object to"
+      ],
+      "context": "Some residents ___ building a car park here.",
+      "translation": "возражать против",
+      "sentenceRu": "Некоторые ученики возражают против нового правила, потому что считают его несправедливым."
+    },
+    {
+      "id": "bb-v041",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 43,
+        "number": 41
+      },
+      "prompt": "Wanting to find out more about things and ask questions.",
+      "hint": "My little sister is so ___ that she asks questions about everything.",
+      "headword": "curious",
+      "answers": [
+        "curious"
+      ],
+      "context": "I was ___ to know how the robot worked."
+    },
+    {
+      "id": "bb-v042",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 44,
+        "number": 42
+      },
+      "prompt": "Having someone as your husband or wife.",
+      "hint": "My aunt is ___ a French musician.",
+      "headword": "married to",
+      "answers": [
+        "married to"
+      ],
+      "context": "My aunt is ___ a photographer."
+    },
+    {
+      "id": "bb-v043",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 45,
+        "number": 43
+      },
+      "prompt": "To return to making progress after a problem or setback.",
+      "hint": "I missed a week of lessons, but now I'm studying again to ___.",
+      "headword": "get back on track",
+      "answers": [
+        "get back on track"
+      ],
+      "context": "A short study plan helped me ___ after missing school.",
+      "translation": "вернуться в привычный ритм, наверстать",
+      "sentenceRu": "Я пропустила неделю занятий, но теперь снова учусь, чтобы вернуться в привычный ритм."
+    },
+    {
+      "id": "bb-v044",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 46,
+        "number": 44
+      },
+      "prompt": "To study a subject carefully and collect information about it.",
+      "hint": "Before building the device, we need to ___: how well different fabrics repel water.",
+      "headword": "research something",
+      "answers": [
+        "research something",
+        "research"
+      ],
+      "context": "Before choosing a course, I want to ___ about its history.",
+      "translation": "исследовать что-либо",
+      "sentenceRu": "Перед созданием устройства нам нужно исследовать, насколько хорошо разные ткани отталкивают воду."
+    },
+    {
+      "id": "bb-v045",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 47,
+        "number": 45
+      },
+      "prompt": "Showing a lot of excitement and interest in something.",
+      "hint": "The students are really ___ about the new drama club and can't wait to join.",
+      "headword": "enthusiastic",
+      "answers": [
+        "enthusiastic"
+      ],
+      "context": "The fans were ___ about the new season."
+    },
+    {
+      "id": "bb-v046",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 48,
+        "number": 46
+      },
+      "prompt": "A person trained to diagnose and treat illnesses.",
+      "hint": "If your throat hurts and you have a fever, you should see a ___.",
+      "headword": "doctor",
+      "answers": [
+        "doctor"
+      ],
+      "context": "A ___ examined my sore throat."
+    },
+    {
+      "id": "bb-v047",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 49,
+        "number": 47
+      },
+      "prompt": "To help cause or achieve something.",
+      "hint": "Regular exercise can ___ better concentration and mood.",
+      "headword": "contribute to",
+      "answers": [
+        "contribute to"
+      ],
+      "context": "Everyone can ___ our class magazine.",
+      "translation": "способствовать, вносить вклад в",
+      "sentenceRu": "Регулярная физическая активность может способствовать улучшению концентрации и настроения."
+    },
+    {
+      "id": "bb-v048",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 50,
+        "number": 48
+      },
+      "prompt": "Showing that you understand and care when someone is having a difficult time.",
+      "hint": "She was very ___ when I told her about my difficult week.",
+      "headword": "sympathetic",
+      "answers": [
+        "sympathetic"
+      ],
+      "context": "My tutor was ___ when I explained my problem.",
+      "translation": "сочувствующий, понимающий",
+      "sentenceRu": "Она отнеслась с большим пониманием, когда я рассказала ей о своей сложной неделе."
+    },
+    {
+      "id": "bb-v049",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 51,
+        "number": 49
+      },
+      "prompt": "To manage to do what you wanted to do.",
+      "hint": "With enough practice, you can ___ passing the exam.",
+      "headword": "succeed in",
+      "answers": [
+        "succeed in"
+      ],
+      "context": "Did you ___ fixing the printer?",
+      "translation": "добиться успеха в чём-либо",
+      "sentenceRu": "При достаточной практике ты можешь успешно сдать экзамен."
+    },
+    {
+      "id": "bb-v050",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 52,
+        "number": 50
+      },
+      "prompt": "Bored or frustrated because you keep doing the same things and nothing changes.",
+      "hint": "I do the same things every day and feel completely ___.",
+      "headword": "stuck in a rut",
+      "answers": [
+        "stuck in a rut"
+      ],
+      "context": "Every day feels the same. I'm ___.",
+      "translation": "застрять в рутине",
+      "sentenceRu": "Я каждый день делаю одно и то же и чувствую, что застряла в рутине."
+    },
+    {
+      "id": "bb-v051",
+      "kind": "Vocabulary",
+      "block": 3,
+      "source": {
+        "deck": "v",
+        "slide": 53,
+        "number": 51
+      },
+      "prompt": "Causing physical discomfort or feeling unpleasant.",
+      "hint": "The headphones press against my ears and feel really ___.",
+      "headword": "uncomfortable",
+      "answers": [
+        "uncomfortable"
+      ],
+      "context": "These wet socks are really ___."
+    },
+    {
+      "id": "bb-v052",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 54,
+        "number": 52
+      },
+      "prompt": "To think of a completely new product that did not exist before.",
+      "hint": "Our challenge is to ___ that solves an everyday problem.",
+      "headword": "invent a product",
+      "answers": [
+        "invent a product"
+      ],
+      "context": "Can you ___ that helps cyclists at night?",
+      "translation": "изобрести продукт",
+      "sentenceRu": "Наша задача — изобрести продукт, который решает повседневную проблему."
+    },
+    {
+      "id": "bb-v053",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 55,
+        "number": 53
+      },
+      "prompt": "To manage a difficult situation successfully.",
+      "hint": "How do you ___ stress during exam week?",
+      "headword": "cope with",
+      "answers": [
+        "cope with"
+      ],
+      "context": "How do you ___ exam stress?",
+      "translation": "справляться с",
+      "sentenceRu": "Как ты справляешься со стрессом во время экзаменационной недели?"
+    },
+    {
+      "id": "bb-v054",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 56,
+        "number": 54
+      },
+      "prompt": "Costing very little money. (Everyday word.)",
+      "hint": "These earbuds cost only £3. They're really ___! (Everyday word.)",
+      "headword": "cheap",
+      "answers": [
+        "cheap"
+      ],
+      "context": "These pens are really ___, just 10p each. Use an everyday word."
+    },
+    {
+      "id": "bb-v055",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 57,
+        "number": 55
+      },
+      "prompt": "Wanting to achieve big goals or be very successful.",
+      "hint": "She's ___ and dreams of running her own company one day.",
+      "headword": "ambitious",
+      "answers": [
+        "ambitious"
+      ],
+      "context": "My ___ friend wants to run three companies."
+    },
+    {
+      "id": "bb-v056",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 58,
+        "number": 56
+      },
+      "prompt": "Not suited to the way you need to use it.",
+      "hint": "This enormous backpack is ___ for school because it won't fit in a locker.",
+      "headword": "impractical",
+      "answers": [
+        "impractical"
+      ],
+      "context": "A glass football would be beautiful but ___."
+    },
+    {
+      "id": "bb-v057",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 59,
+        "number": 57
+      },
+      "prompt": "Putting a lot of time and effort into what you do.",
+      "hint": "He's very ___ and spends hours preparing for his exams.",
+      "headword": "hard-working",
+      "answers": [
+        "hard-working",
+        "hard working"
+      ],
+      "context": "Our ___ captain trains before school every day."
+    },
+    {
+      "id": "bb-v058",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 60,
+        "number": 58
+      },
+      "prompt": "To build or produce a new thing that did not exist before.",
+      "hint": "The competition asks students to ___ that has never existed before.",
+      "headword": "create an invention",
+      "answers": [
+        "create an invention"
+      ],
+      "context": "Use recycled parts to ___ for the science fair."
+    },
+    {
+      "id": "bb-v059",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 61,
+        "number": 59
+      },
+      "prompt": "Not helpful or unable to do what is needed.",
+      "hint": "This charger is completely ___: it doesn't charge anything.",
+      "headword": "useless",
+      "answers": [
+        "useless"
+      ],
+      "context": "A map of Paris is ___ in Madrid."
+    },
+    {
+      "id": "bb-v060",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 62,
+        "number": 60
+      },
+      "prompt": "I became more sure of my own abilities. Say it in the past.",
+      "hint": "After speaking English in front of the class, ___ and I stopped doubting myself.",
+      "headword": "my self-confidence grew",
+      "answers": [
+        "my self-confidence grew",
+        "my self confidence grew"
+      ],
+      "context": "With every successful performance, ___.",
+      "translation": "моя уверенность в себе выросла",
+      "sentenceRu": "После выступления на английском перед классом моя уверенность в себе выросла, и я перестала сомневаться в себе."
+    },
+    {
+      "id": "bb-v061",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 63,
+        "number": 61
+      },
+      "prompt": "Feeling pleasant and not causing pain or discomfort.",
+      "hint": "These headphones have soft pads and are really ___.",
+      "headword": "comfortable",
+      "answers": [
+        "comfortable"
+      ],
+      "context": "The sofa is so ___ that I fell asleep."
+    },
+    {
+      "id": "bb-v062",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 64,
+        "number": 62
+      },
+      "prompt": "A person who starts and runs a business, taking financial risks.",
+      "hint": "An ___ starts a business, takes risks and hopes to make a profit.",
+      "headword": "entrepreneur",
+      "answers": [
+        "entrepreneur"
+      ],
+      "context": "An ___ opened three small businesses in town.",
+      "translation": "предприниматель",
+      "sentenceRu": "Предприниматель запускает бизнес, рискует и надеется получить прибыль."
+    },
+    {
+      "id": "bb-v063",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 65,
+        "number": 63
+      },
+      "prompt": "Believing in your own abilities and feeling sure you can do something.",
+      "hint": "After practising for weeks, I feel ___ about my presentation.",
+      "headword": "confident",
+      "answers": [
+        "confident"
+      ],
+      "context": "I feel ___ about speaking on stage now."
+    },
+    {
+      "id": "bb-v064",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 66,
+        "number": 64
+      },
+      "prompt": "Working without being connected by wires.",
+      "hint": "I prefer ___ earbuds because I hate cables.",
+      "headword": "wireless",
+      "answers": [
+        "wireless"
+      ],
+      "context": "These ___ headphones connect by Bluetooth."
+    },
+    {
+      "id": "bb-v065",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 67,
+        "number": 65
+      },
+      "prompt": "Impossible to see; unnoticed.",
+      "hint": "The tiny scratches are almost ___ without a magnifying glass.",
+      "headword": "invisible",
+      "answers": [
+        "invisible"
+      ],
+      "context": "The tiny marks are ___ to the naked eye."
+    },
+    {
+      "id": "bb-v066",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 68,
+        "number": 66
+      },
+      "prompt": "Changes you can keep going for a long time.",
+      "hint": "Rather than starting extreme challenges, make small ___ you can maintain for years.",
+      "headword": "sustainable changes",
+      "answers": [
+        "sustainable changes"
+      ],
+      "context": "Small habits can become ___ that last for years.",
+      "translation": "устойчивые изменения",
+      "sentenceRu": "Вместо экстремальных челленджей делай небольшие устойчивые изменения, которые сможешь поддерживать годами."
+    },
+    {
+      "id": "bb-v067",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 69,
+        "number": 67
+      },
+      "prompt": "To tell someone you are happy about their success.",
+      "hint": "We should ___ Mia ___ winning the competition.",
+      "headword": "congratulate someone on",
+      "answers": [
+        "congratulate someone on",
+        "congratulate on",
+        "congratulate / on",
+        "congratulate somebody on",
+        "congratulate Mia on",
+        "congratulate Ava on"
+      ],
+      "context": "Let's ___ Ava ___ her first win.",
+      "translation": "поздравлять кого-либо с",
+      "sentenceRu": "Нам стоит поздравить Мию с победой в конкурсе."
+    },
+    {
+      "id": "bb-v068",
+      "kind": "Vocabulary",
+      "block": 4,
+      "source": {
+        "deck": "v",
+        "slide": 70,
+        "number": 68
+      },
+      "prompt": "An opportunity or possibility.",
+      "hint": "The exchange programme is a great ___ to practise English abroad.",
+      "headword": "chance",
+      "answers": [
+        "chance"
+      ],
+      "context": "This is your last ___ to enter the draw."
+    },
+    {
+      "id": "bb-v069",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 71,
+        "number": 69
+      },
+      "prompt": "Deciding to do something and refusing to give up.",
+      "hint": "She failed twice, but she's ___ to try again.",
+      "headword": "determined",
+      "answers": [
+        "determined"
+      ],
+      "context": "He was ___ to finish despite the rain.",
+      "translation": "решительный, настроенный добиться своего",
+      "sentenceRu": "Она дважды потерпела неудачу, но полна решимости попробовать ещё раз."
+    },
+    {
+      "id": "bb-v070",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 72,
+        "number": 70
+      },
+      "prompt": "To say that someone did something wrong.",
+      "hint": "It's unfair to ___ him ___ cheating without any evidence.",
+      "headword": "accuse someone of",
+      "answers": [
+        "accuse someone of",
+        "accuse of",
+        "accuse / of",
+        "accuse somebody of",
+        "accuse him of",
+        "accuse me of"
+      ],
+      "context": "Don't ___ me ___ lying.",
+      "translation": "обвинять кого-либо в",
+      "sentenceRu": "Несправедливо обвинять его в списывании без доказательств."
+    },
+    {
+      "id": "bb-v071",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 73,
+        "number": 71
+      },
+      "prompt": "To examine something carefully to find out what happened or why.",
+      "hint": "The engineers need to ___: why does the battery keep failing?",
+      "headword": "investigate something",
+      "answers": [
+        "investigate something",
+        "investigate"
+      ],
+      "context": "The police need to ___ unusual at the station."
+    },
+    {
+      "id": "bb-v072",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 74,
+        "number": 72
+      },
+      "prompt": "Feeling nervous or uncomfortable when meeting or talking to new people.",
+      "hint": "He's too ___ to start a conversation with strangers.",
+      "headword": "shy",
+      "answers": [
+        "shy"
+      ],
+      "context": "Ben is too ___ to introduce himself."
+    },
+    {
+      "id": "bb-v073",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 75,
+        "number": 73
+      },
+      "prompt": "Helping you achieve something or solve a problem.",
+      "hint": "A power bank is ___ when your phone battery is low.",
+      "headword": "useful",
+      "answers": [
+        "useful"
+      ],
+      "context": "This guide is ___ for first-time visitors."
+    },
+    {
+      "id": "bb-v074",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 76,
+        "number": 74
+      },
+      "prompt": "Harm caused to someone or something.",
+      "hint": "The storm caused serious ___ to the school roof.",
+      "headword": "damage",
+      "answers": [
+        "damage"
+      ],
+      "context": "The flood caused serious ___ to the road."
+    },
+    {
+      "id": "bb-v075",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 77,
+        "number": 75
+      },
+      "prompt": "Simple to operate or understand.",
+      "hint": "The app has only one button, so it's really ___.",
+      "headword": "easy to use",
+      "answers": [
+        "easy to use"
+      ],
+      "context": "Even a beginner finds this app ___."
+    },
+    {
+      "id": "bb-v076",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 78,
+        "number": 76
+      },
+      "prompt": "Known by many people because of something.",
+      "hint": "Paris is ___ its museums and art galleries.",
+      "headword": "famous for",
+      "answers": [
+        "famous for"
+      ],
+      "context": "The island is ___ its black beaches."
+    },
+    {
+      "id": "bb-v077",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 79,
+        "number": 77
+      },
+      "prompt": "To find out a new fact or piece of information. (Make + noun.)",
+      "hint": "During their research, scientists hope to ___ about how plants grow.",
+      "headword": "make a discovery",
+      "answers": [
+        "make a discovery"
+      ],
+      "context": "We hope to ___ that changes medicine.",
+      "translation": "сделать открытие",
+      "sentenceRu": "Во время исследования учёные надеются сделать открытие о том, как растут растения."
+    },
+    {
+      "id": "bb-v078",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 80,
+        "number": 78
+      },
+      "prompt": "To have an important positive effect on something.",
+      "hint": "Even a small act of kindness can ___ to someone's day.",
+      "headword": "make a big difference",
+      "answers": [
+        "make a big difference"
+      ],
+      "context": "One kind message can ___ to a lonely person.",
+      "translation": "значительно повлиять, изменить к лучшему",
+      "sentenceRu": "Даже небольшой добрый поступок может значительно изменить чей-то день к лучшему."
+    },
+    {
+      "id": "bb-v079",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 81,
+        "number": 79
+      },
+      "prompt": "Difficult to operate or understand.",
+      "hint": "The remote has fifty buttons and is really ___.",
+      "headword": "hard to use",
+      "answers": [
+        "hard to use"
+      ],
+      "context": "The menu has confusing icons, so it's ___."
+    },
+    {
+      "id": "bb-v080",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 82,
+        "number": 80
+      },
+      "prompt": "To take action to solve or manage a problem.",
+      "hint": "The headteacher has to ___ complaints from parents.",
+      "headword": "deal with",
+      "answers": [
+        "deal with"
+      ],
+      "context": "How should we ___ this customer complaint?",
+      "translation": "заниматься проблемой, решать",
+      "sentenceRu": "Директору школы приходится разбираться с жалобами родителей."
+    },
+    {
+      "id": "bb-v081",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 83,
+        "number": 81
+      },
+      "prompt": "To plan the shape, features and parts of a piece of equipment.",
+      "hint": "The engineers need to ___ that measures air quality in classrooms.",
+      "headword": "design a device",
+      "answers": [
+        "design a device"
+      ],
+      "context": "Let's ___ that measures air quality."
+    },
+    {
+      "id": "bb-v082",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 84,
+        "number": 82
+      },
+      "prompt": "To test your own abilities by doing something difficult.",
+      "hint": "If the tasks are too easy, try to ___ by choosing something more difficult.",
+      "headword": "challenge yourself",
+      "answers": [
+        "challenge yourself"
+      ],
+      "context": "If the puzzle feels easy, ___ with a harder one.",
+      "translation": "бросить вызов самому себе",
+      "sentenceRu": "Если задания слишком лёгкие, брось себе вызов, выбрав что-нибудь посложнее."
+    },
+    {
+      "id": "bb-v083",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 85,
+        "number": 83
+      },
+      "prompt": "To take part in an activity or event.",
+      "hint": "Our whole class will ___ the school's video competition.",
+      "headword": "participate in",
+      "answers": [
+        "participate in"
+      ],
+      "context": "Would you like to ___ a school exchange?",
+      "translation": "участвовать в",
+      "sentenceRu": "Весь наш класс будет участвовать в школьном конкурсе видео."
+    },
+    {
+      "id": "bb-v084",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 86,
+        "number": 84
+      },
+      "prompt": "Starting from the very beginning, without using something already made.",
+      "hint": "We had no template, so we built the website ___.",
+      "headword": "from scratch",
+      "answers": [
+        "from scratch"
+      ],
+      "context": "We baked our bread ___ without a mix.",
+      "translation": "с нуля",
+      "sentenceRu": "У нас не было шаблона, поэтому мы создали сайт с нуля."
+    },
+    {
+      "id": "bb-v085",
+      "kind": "Vocabulary",
+      "block": 5,
+      "source": {
+        "deck": "v",
+        "slide": 87,
+        "number": 85
+      },
+      "prompt": "A person who studies a subject carefully to find new information.",
+      "hint": "A ___ collects data and studies a particular question in detail.",
+      "headword": "researcher",
+      "answers": [
+        "researcher"
+      ],
+      "context": "A university ___ collected data for her study."
+    },
+    {
+      "id": "bb-v086",
+      "kind": "Vocabulary",
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 88,
+        "number": 86
+      },
+      "prompt": "Not costing much money. (Neutral adjective.)",
+      "hint": "We found an ___ tablet that costs very little but works well. (Neutral word, starts with i.)",
+      "headword": "inexpensive",
+      "answers": [
+        "inexpensive"
+      ],
+      "context": "We need an ___ camera for beginners. Start with i."
+    },
+    {
+      "id": "bb-v087",
+      "kind": "Vocabulary",
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 89,
+        "number": 87
+      },
+      "prompt": "To cause something to happen. (l… + preposition)",
+      "hint": "Lack of sleep can ___ problems with concentration. (l… + preposition)",
+      "headword": "lead to",
+      "answers": [
+        "lead to"
+      ],
+      "context": "Poor lighting can ___ accidents.",
+      "translation": "приводить к",
+      "sentenceRu": "Недостаток сна может привести к проблемам с концентрацией."
+    },
+    {
+      "id": "bb-v088",
+      "kind": "Vocabulary",
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 90,
+        "number": 88
+      },
+      "prompt": "A person you can count on, or a product that works well whenever you need it.",
+      "hint": "She's very ___: she always keeps her promises.",
+      "headword": "reliable",
       "answers": [
         "reliable"
       ],
-      "prompt": "Someone you can always depend on",
-      "hint": "She's a ___ friend who keeps her promises.",
-      "translation": "надёжный",
-      "sentenceRu": "Она надёжная подруга и держит слово.",
-      "context": "We need a ___ babysitter who arrives on time."
+      "context": "Our van is ___ and always starts."
     },
     {
-      "id": "demo-v010",
+      "id": "bb-v089",
       "kind": "Vocabulary",
-      "block": 1,
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 91,
+        "number": 89
+      },
+      "prompt": "To be decided or changed by something else.",
+      "hint": "Our plans for the picnic ___ the weather.",
+      "headword": "depend on",
       "answers": [
-        "waste"
+        "depend on"
       ],
-      "prompt": "To use something badly or unnecessarily",
-      "hint": "Don't ___ water.",
-      "translation": "тратить впустую",
-      "sentenceRu": "Не расходуй воду зря.",
-      "context": "Let's not ___ time arguing."
+      "context": "The picnic will ___ the weather.",
+      "translation": "зависеть от",
+      "sentenceRu": "Наши планы на пикник зависят от погоды."
     },
     {
-      "id": "demo-v011",
+      "id": "bb-v090",
       "kind": "Vocabulary",
-      "block": 1,
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 92,
+        "number": 90
+      },
+      "prompt": "Impossible not to like or resist.",
+      "hint": "The smell of fresh chocolate cookies was absolutely ___.",
+      "headword": "irresistible",
       "answers": [
-        "neighbourhood"
+        "irresistible"
       ],
-      "prompt": "The area around your home",
-      "hint": "There are two parks in my ___.",
-      "translation": "район",
-      "sentenceRu": "В моём районе два парка.",
-      "context": "Everyone in our ___ knows this street."
+      "context": "The smell of fresh bread was ___.",
+      "translation": "неотразимый, такой, которому невозможно сопротивляться",
+      "sentenceRu": "Запах свежего шоколадного печенья был просто неотразимым."
     },
     {
-      "id": "demo-v012",
+      "id": "bb-v091",
       "kind": "Vocabulary",
-      "block": 1,
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 93,
+        "number": 91
+      },
+      "prompt": "To give someone something they need.",
+      "hint": "The school will ___ students ___ laptops for the project.",
+      "headword": "provide someone with",
       "answers": [
-        "take part"
+        "provide someone with",
+        "provide with",
+        "provide / with",
+        "provide somebody with",
+        "provide students with",
+        "provide readers with"
       ],
-      "prompt": "To join in an activity",
-      "hint": "Will you ___ in the quiz?",
-      "translation": "участвовать",
-      "sentenceRu": "Ты будешь участвовать в викторине?",
-      "context": "Six schools will ___ in the festival."
+      "context": "Libraries ___ readers ___ free internet access.",
+      "translation": "обеспечивать кого-либо чем-либо",
+      "sentenceRu": "Школа обеспечит учеников ноутбуками для проекта."
     },
     {
-      "id": "demo-v013",
+      "id": "bb-v092",
       "kind": "Vocabulary",
-      "block": 1,
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 94,
+        "number": 92
+      },
+      "prompt": "A strong effect or influence on a person or situation.",
+      "hint": "One good teacher can have ___ on a child's future.",
+      "headword": "a big impact",
       "answers": [
-        "injury"
+        "a big impact"
       ],
-      "prompt": "Physical harm to your body",
-      "hint": "A knee ___ kept him off the pitch.",
-      "translation": "травма",
-      "sentenceRu": "Из-за травмы колена он не вышел на поле.",
-      "context": "She recovered from a shoulder ___."
+      "context": "One viral video had ___ on sales.",
+      "translation": "сильное влияние",
+      "sentenceRu": "Один хороший учитель может оказать сильное влияние на будущее ребёнка."
     },
     {
-      "id": "demo-v014",
+      "id": "bb-v093",
       "kind": "Vocabulary",
-      "block": 1,
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 95,
+        "number": 93
+      },
+      "prompt": "Very interested in and excited about something.",
+      "hint": "He's ___ photography and spends all his free time taking pictures.",
+      "headword": "passionate about",
       "answers": [
-        "exhausted"
+        "passionate about"
       ],
-      "prompt": "Extremely tired",
-      "hint": "I was ___ after the marathon.",
-      "translation": "измотанный",
-      "sentenceRu": "После марафона я был без сил.",
-      "context": "We felt ___ after walking all day."
+      "context": "Tara is ___ protecting the ocean.",
+      "translation": "увлечён чем-либо",
+      "sentenceRu": "Он увлечён фотографией и проводит всё свободное время за съёмкой."
     },
     {
-      "id": "demo-v015",
+      "id": "bb-v094",
       "kind": "Vocabulary",
-      "block": 1,
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 96,
+        "number": 94
+      },
+      "prompt": "A scientist who studies substances and how they react.",
+      "hint": "A ___ can analyse what chemicals are in the water.",
+      "headword": "chemist",
       "answers": [
-        "improve"
+        "chemist"
       ],
-      "prompt": "To make something better",
-      "hint": "Reading can ___ your spelling.",
-      "translation": "улучшить",
-      "sentenceRu": "Чтение может улучшить твою орфографию.",
-      "context": "Daily practice will ___ your skills."
+      "context": "A ___ studied the reaction between the two liquids."
     },
     {
-      "id": "demo-v016",
+      "id": "bb-v095",
       "kind": "Vocabulary",
-      "block": 1,
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 97,
+        "number": 95
+      },
+      "prompt": "Staying faithful to a friend or group and supporting them in difficult times.",
+      "hint": "A ___ friend will support you even when things go wrong.",
+      "headword": "loyal",
       "answers": [
-        "find out"
+        "loyal"
       ],
-      "prompt": "To discover a fact",
-      "hint": "Let's ___ when the shop opens.",
-      "translation": "выяснить",
-      "sentenceRu": "Давай выясним, когда открывается магазин.",
-      "context": "How can I ___ who won?"
+      "context": "A ___ friend stays by your side."
     },
     {
-      "id": "demo-v017",
+      "id": "bb-v096",
       "kind": "Vocabulary",
-      "block": 1,
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 98,
+        "number": 96
+      },
+      "prompt": "A statement showing disagreement.",
+      "hint": "I have one ___ to this plan: it's too expensive.",
+      "headword": "objection",
       "answers": [
-        "deadline"
+        "objection"
       ],
-      "prompt": "The latest time to finish a task",
-      "hint": "The ___ for our project is Friday.",
-      "translation": "крайний срок",
-      "sentenceRu": "Проект нужно сдать до пятницы.",
-      "context": "We worked late to meet the ___."
+      "context": "Does anyone have an ___ to this plan?",
+      "translation": "возражение",
+      "sentenceRu": "У меня есть одно возражение против этого плана: он слишком дорогой."
     },
     {
-      "id": "demo-g001",
+      "id": "bb-v097",
+      "kind": "Vocabulary",
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 99,
+        "number": 97
+      },
+      "prompt": "Speaking or behaving in a way that shows no respect for others.",
+      "hint": "Interrupting someone while they're speaking is ___.",
+      "headword": "rude",
+      "answers": [
+        "rude"
+      ],
+      "context": "It's ___ to interrupt people."
+    },
+    {
+      "id": "bb-v098",
+      "kind": "Vocabulary",
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 100,
+        "number": 98
+      },
+      "prompt": "Very poor / weak in a way that causes pity.",
+      "hint": "That's a ___ excuse for cheating. You could at least tell the truth.",
+      "headword": "pathetic",
+      "answers": [
+        "pathetic"
+      ],
+      "context": "That was a ___ excuse for breaking your promise.",
+      "translation": "жалкий, ничтожный",
+      "sentenceRu": "Это жалкое оправдание списывания. Ты мог бы хотя бы сказать правду."
+    },
+    {
+      "id": "bb-v099",
+      "kind": "Vocabulary",
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 101,
+        "number": 99
+      },
+      "prompt": "To be owned by someone or be a member of a group.",
+      "hint": "These keys ___ my sister, not me.",
+      "headword": "belong to",
+      "answers": [
+        "belong to"
+      ],
+      "context": "Do these keys ___ your brother?",
+      "translation": "принадлежать кому-либо",
+      "sentenceRu": "Эти ключи принадлежат моей сестре, а не мне."
+    },
+    {
+      "id": "bb-v100",
+      "kind": "Vocabulary",
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 102,
+        "number": 100
+      },
+      "prompt": "Responsibility for something bad that happened.",
+      "hint": "Don't blame yourself. It wasn't your ___ that the bus broke down.",
+      "headword": "fault",
+      "answers": [
+        "fault"
+      ],
+      "context": "It wasn't your ___ that the train was late.",
+      "translation": "вина",
+      "sentenceRu": "Не вини себя. Ты не виноват в том, что автобус сломался."
+    },
+    {
+      "id": "bb-v101",
+      "kind": "Vocabulary",
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 103,
+        "number": 101
+      },
+      "prompt": "A scientist who studies living things, such as plants and animals.",
+      "hint": "A marine ___ studies life in the ocean.",
+      "headword": "biologist",
+      "answers": [
+        "biologist"
+      ],
+      "context": "A ___ studies living things."
+    },
+    {
+      "id": "bb-v102",
+      "kind": "Vocabulary",
+      "block": 6,
+      "source": {
+        "deck": "v",
+        "slide": 104,
+        "number": 102
+      },
+      "prompt": "Made with poor materials or below the expected standard.",
+      "hint": "The headphones are of ___: the plastic breaks easily and the sound is poor.",
+      "headword": "low quality",
+      "answers": [
+        "low quality",
+        "low-quality"
+      ],
+      "context": "The video is of ___ and looks blurry."
+    },
+    {
+      "id": "bb-v103",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 105,
+        "number": 103
+      },
+      "prompt": "Telling the truth and avoiding cheating or lying.",
+      "hint": "Be ___ and tell me what really happened.",
+      "headword": "honest",
+      "answers": [
+        "honest"
+      ],
+      "context": "Please be ___ and tell me the truth."
+    },
+    {
+      "id": "bb-v104",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 106,
+        "number": 104
+      },
+      "prompt": "To improve an idea or prototype until it is ready for use or sale.",
+      "hint": "The prototype works. Now we need to ___ that customers will actually buy.",
+      "headword": "develop a product",
+      "answers": [
+        "develop a product"
+      ],
+      "context": "It can take years to ___ from idea to launch.",
+      "translation": "разработать продукт",
+      "sentenceRu": "Прототип работает. Теперь нам нужно разработать продукт, который покупатели действительно будут приобретать."
+    },
+    {
+      "id": "bb-v105",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 107,
+        "number": 105
+      },
+      "prompt": "To stop someone from doing something.",
+      "hint": "School rules ___ students ___ using phones during tests.",
+      "headword": "prevent someone from",
+      "answers": [
+        "prevent someone from",
+        "prevent from",
+        "prevent / from",
+        "prevent somebody from",
+        "prevent students from",
+        "prevent animals from"
+      ],
+      "context": "Fences ___ animals ___ entering the road.",
+      "translation": "мешать кому-либо сделать что-либо, не позволять",
+      "sentenceRu": "Школьные правила не позволяют ученикам пользоваться телефонами во время контрольных."
+    },
+    {
+      "id": "bb-v106",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 108,
+        "number": 106
+      },
+      "prompt": "A person who creates something that has never existed before.",
+      "hint": "An ___ creates new devices or machines.",
+      "headword": "inventor",
+      "answers": [
+        "inventor"
+      ],
+      "context": "The ___ applied for a patent on her new machine."
+    },
+    {
+      "id": "bb-v107",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 109,
+        "number": 107
+      },
+      "prompt": "Very enjoyable. (Informal phrase.)",
+      "hint": "The camping trip was ___: we laughed all weekend!",
+      "headword": "a ton of fun",
+      "answers": [
+        "a ton of fun"
+      ],
+      "context": "The water park was ___!",
+      "translation": "море веселья",
+      "sentenceRu": "Поход был невероятно весёлым: мы смеялись все выходные!"
+    },
+    {
+      "id": "bb-v108",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 110,
+        "number": 108
+      },
+      "prompt": "Constructed carefully, with good workmanship.",
+      "hint": "The bag is ___: the stitches are neat and every strap is firmly attached.",
+      "headword": "well made",
+      "answers": [
+        "well made",
+        "well-made"
+      ],
+      "context": "The jacket is ___, with strong seams and neat stitching."
+    },
+    {
+      "id": "bb-v109",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 111,
+        "number": 109
+      },
+      "prompt": "Making other people feel irritated, especially by what you keep doing.",
+      "hint": "His phone keeps making noises during the lesson. It's so ___.",
+      "headword": "annoying",
+      "answers": [
+        "annoying"
+      ],
+      "context": "That constant beeping is really ___."
+    },
+    {
+      "id": "bb-v110",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 112,
+        "number": 110
+      },
+      "prompt": "Happy because something is as good as you wanted.",
+      "hint": "I'm really ___ my result because I got ninety per cent.",
+      "headword": "satisfied with",
+      "answers": [
+        "satisfied with"
+      ],
+      "context": "Are you ___ your exam result?",
+      "translation": "довольный чем-либо",
+      "sentenceRu": "Я очень доволен своим результатом, потому что набрал девяносто процентов."
+    },
+    {
+      "id": "bb-v111",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 113,
+        "number": 111
+      },
+      "prompt": "Making reasonable choices based on good judgement.",
+      "hint": "Taking an umbrella when rain is forecast is a ___ decision.",
+      "headword": "sensible",
+      "answers": [
+        "sensible"
+      ],
+      "context": "Taking a coat in winter is ___.",
+      "translation": "разумный, рассудительный",
+      "sentenceRu": "Взять зонтик, когда обещают дождь, — разумное решение."
+    },
+    {
+      "id": "bb-v112",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 114,
+        "number": 112
+      },
+      "prompt": "Not able to be trusted to work or behave as expected.",
+      "hint": "The alarm clock is ___: sometimes it doesn't ring at all.",
+      "headword": "unreliable",
+      "answers": [
+        "unreliable"
+      ],
+      "context": "The bus service is ___ and often fails to arrive."
+    },
+    {
+      "id": "bb-v113",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 115,
+        "number": 113
+      },
+      "prompt": "Paying attention to what you do so you avoid mistakes or danger.",
+      "hint": "Be ___ with that glass! It might break.",
+      "headword": "careful",
+      "answers": [
+        "careful"
+      ],
+      "context": "Be ___ with that sharp knife."
+    },
+    {
+      "id": "bb-v114",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 116,
+        "number": 114
+      },
+      "prompt": "Be important; matter.",
+      "hint": "Small efforts ___, even when you can't see the results immediately.",
+      "headword": "count",
+      "answers": [
+        "count"
+      ],
+      "context": "Even tiny improvements ___ when you train daily.",
+      "translation": "иметь значение",
+      "sentenceRu": "Даже небольшие усилия имеют значение, когда результат не виден сразу."
+    },
+    {
+      "id": "bb-v115",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 117,
+        "number": 115
+      },
+      "prompt": "To continue even when something is difficult.",
+      "hint": "Don't give up after one mistake. Just ___.",
+      "headword": "keep going",
+      "answers": [
+        "keep going"
+      ],
+      "context": "You're almost there. Just ___!"
+    },
+    {
+      "id": "bb-v116",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 118,
+        "number": 116
+      },
+      "prompt": "Practise before a performance.",
+      "hint": "We need to ___ the play several times before opening night.",
+      "headword": "rehearse",
+      "answers": [
+        "rehearse"
+      ],
+      "context": "Let's ___ the play before opening night.",
+      "translation": "репетировать",
+      "sentenceRu": "Нам нужно несколько раз отрепетировать пьесу перед премьерой."
+    },
+    {
+      "id": "bb-v117",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 119,
+        "number": 117
+      },
+      "prompt": "One after another, without a break.",
+      "hint": "I've practised English for five days ___.",
+      "headword": "in a row",
+      "answers": [
+        "in a row"
+      ],
+      "context": "Our team won four matches ___.",
+      "translation": "подряд",
+      "sentenceRu": "Я занимаюсь английским пять дней подряд."
+    },
+    {
+      "id": "bb-v118",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 120,
+        "number": 118
+      },
+      "prompt": "Make an effort; care enough to do something.",
+      "hint": "Why ___ to argue if neither of us will change our mind?",
+      "headword": "bother",
+      "answers": [
+        "bother"
+      ],
+      "context": "Does loud music ___ you?",
+      "translation": "утруждаться, прилагать усилия",
+      "sentenceRu": "Зачем утруждать себя спором, если никто из нас не изменит своего мнения?"
+    },
+    {
+      "id": "bb-v119",
+      "kind": "Vocabulary",
+      "block": 7,
+      "source": {
+        "deck": "v",
+        "slide": 121,
+        "number": 119
+      },
+      "prompt": "Full of energy and ready to be active.",
+      "hint": "Our ___ coach never seems to get tired.",
+      "headword": "energetic",
+      "answers": [
+        "energetic"
+      ],
+      "context": "The puppies are always running around. They're very ___."
+    },
+    {
+      "id": "bb-v120",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 122,
+        "number": 120
+      },
+      "prompt": "Constructed poorly, with weak or untidy workmanship.",
+      "hint": "The jacket is ___: the seams came apart after one day.",
+      "headword": "badly made",
+      "answers": [
+        "badly made",
+        "badly-made"
+      ],
+      "context": "The chair was ___ and broke on day one."
+    },
+    {
+      "id": "bb-v121",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 123,
+        "number": 121
+      },
+      "prompt": "Taking your duties seriously and being willing to answer for your actions.",
+      "hint": "A ___ student remembers deadlines and takes care of their own work.",
+      "headword": "responsible",
+      "answers": [
+        "responsible"
+      ],
+      "context": "Who is ___ for the school keys?"
+    },
+    {
+      "id": "bb-v122",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 124,
+        "number": 122
+      },
+      "prompt": "Suitable for everyday needs and easy to use in real situations.",
+      "hint": "A folding helmet is a ___ choice for cycling to school.",
+      "headword": "practical",
+      "answers": [
+        "practical"
+      ],
+      "context": "This bag has lots of pockets. It's very ___."
+    },
+    {
+      "id": "bb-v123",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 125,
+        "number": 123
+      },
+      "prompt": "To know that something exists or is happening.",
+      "hint": "Are you ___ the new school rule?",
+      "headword": "aware of",
+      "answers": [
+        "aware of"
+      ],
+      "context": "Are you ___ the new timetable?",
+      "translation": "быть в курсе, осознавать",
+      "sentenceRu": "Ты в курсе нового школьного правила?"
+    },
+    {
+      "id": "bb-v124",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 126,
+        "number": 124
+      },
+      "prompt": "To try something, especially something new or difficult. (Informal phrase.)",
+      "hint": "I've never tried pottery, but I'd like to ___.",
+      "headword": "give it a shot",
+      "answers": [
+        "give it a shot"
+      ],
+      "context": "I've never tried rowing, but I'll ___.",
+      "translation": "попробовать, рискнуть",
+      "sentenceRu": "Я никогда не пробовала гончарное дело, но хотела бы попробовать."
+    },
+    {
+      "id": "bb-v125",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 127,
+        "number": 125
+      },
+      "prompt": "Thinking you are better or more important than other people.",
+      "hint": "Don't be so ___ just because you won the competition.",
+      "headword": "big-headed / arrogant",
+      "answers": [
+        "big-headed",
+        "arrogant",
+        "big-headed / arrogant",
+        "big headed",
+        "big headed / arrogant"
+      ],
+      "context": "He thinks he's the best at everything. He's so ___.",
+      "translation": "самодовольный, высокомерный",
+      "sentenceRu": "Не будь таким высокомерным только потому, что выиграл конкурс."
+    },
+    {
+      "id": "bb-v126",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 128,
+        "number": 126
+      },
+      "prompt": "To think that something is good or acceptable.",
+      "hint": "My parents don't ___ spending all night playing games.",
+      "headword": "approve of",
+      "answers": [
+        "approve of"
+      ],
+      "context": "My parents don't ___ skipping breakfast.",
+      "translation": "одобрять",
+      "sentenceRu": "Мои родители не одобряют игры всю ночь напролёт."
+    },
+    {
+      "id": "bb-v127",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 129,
+        "number": 127
+      },
+      "prompt": "To stop doing or having something, especially a habit.",
+      "hint": "I want to ___ eating sweets every day.",
+      "headword": "give up",
+      "answers": [
+        "give up"
+      ],
+      "context": "Don't ___ just because you lost once.",
+      "translation": "отказаться от, бросить",
+      "sentenceRu": "Я хочу отказаться от привычки есть сладости каждый день."
+    },
+    {
+      "id": "bb-v128",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 130,
+        "number": 128
+      },
+      "prompt": "Feeling that everything is spinning.",
+      "hint": "After spinning around ten times, I felt really ___.",
+      "headword": "dizzy",
+      "answers": [
+        "dizzy"
+      ],
+      "context": "Spinning round made me feel ___.",
+      "translation": "испытывающий головокружение",
+      "sentenceRu": "После десяти оборотов вокруг себя у меня сильно закружилась голова."
+    },
+    {
+      "id": "bb-v129",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 131,
+        "number": 129
+      },
+      "prompt": "To say that you are unhappy or annoyed about something.",
+      "hint": "Students often ___ having too much homework.",
+      "headword": "complain about",
+      "answers": [
+        "complain about"
+      ],
+      "context": "Guests often ___ the noise downstairs.",
+      "translation": "жаловаться на",
+      "sentenceRu": "Ученики часто жалуются на слишком большое количество домашней работы."
+    },
+    {
+      "id": "bb-v130",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 132,
+        "number": 130
+      },
+      "prompt": "Good at imagining new things and coming up with original ideas.",
+      "hint": "She's really ___ and always comes up with original ideas.",
+      "headword": "creative",
+      "answers": [
+        "creative"
+      ],
+      "context": "We need a ___ person with original ideas."
+    },
+    {
+      "id": "bb-v131",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 133,
+        "number": 131
+      },
+      "prompt": "A situation where you feel safe and relaxed because nothing is difficult or unfamiliar.",
+      "hint": "Travelling alone for the first time took me out of my ___.",
+      "headword": "comfort zone",
+      "answers": [
+        "comfort zone"
+      ],
+      "context": "Acting took me out of my ___.",
+      "translation": "зона комфорта",
+      "sentenceRu": "Первая самостоятельная поездка вывела меня из зоны комфорта."
+    },
+    {
+      "id": "bb-v132",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 134,
+        "number": 132
+      },
+      "prompt": "Friendly and nice to be with or talk to.",
+      "hint": "It was a ___ evening with good food and friendly conversation.",
+      "headword": "pleasant",
+      "answers": [
+        "pleasant"
+      ],
+      "context": "We had a ___ walk in the sunshine."
+    },
+    {
+      "id": "bb-v133",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 135,
+        "number": 133
+      },
+      "prompt": "A scientist who studies energy, matter, forces and movement.",
+      "hint": "A ___ studies forces, energy and the laws of nature.",
+      "headword": "physicist",
+      "answers": [
+        "physicist"
+      ],
+      "context": "A ___ studies matter and energy."
+    },
+    {
+      "id": "bb-v134",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 136,
+        "number": 134
+      },
+      "prompt": "Not getting enough sleep.",
+      "hint": "After only three hours of sleep, I felt completely ___.",
+      "headword": "sleep-deprived",
+      "answers": [
+        "sleep-deprived",
+        "sleep deprived"
+      ],
+      "context": "After three nights with little rest, I felt ___.",
+      "translation": "невыспавшийся, испытывающий недостаток сна",
+      "sentenceRu": "После всего трёх часов сна я чувствовал себя совершенно невыспавшимся."
+    },
+    {
+      "id": "bb-v135",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 137,
+        "number": 135
+      },
+      "prompt": "Relaxed and in control of your feelings, even under pressure.",
+      "hint": "Try to stay ___ even when everyone else is panicking.",
+      "headword": "calm",
+      "answers": [
+        "calm"
+      ],
+      "context": "Stay ___ and take a slow breath."
+    },
+    {
+      "id": "bb-v136",
+      "kind": "Vocabulary",
+      "block": 8,
+      "source": {
+        "deck": "v",
+        "slide": 138,
+        "number": 136
+      },
+      "prompt": "To trust someone to help or support you. (Two similar expressions.)",
+      "hint": "I know I can always ___ my best friend when I need help.",
+      "headword": "rely on / count on somebody",
+      "answers": [
+        "rely on",
+        "count on",
+        "rely on somebody",
+        "count on somebody",
+        "rely on someone",
+        "count on someone",
+        "rely on / count on somebody"
+      ],
+      "context": "I can always ___ my sister for advice.",
+      "translation": "полагаться на кого-либо, рассчитывать на кого-либо",
+      "sentenceRu": "Я знаю, что всегда могу рассчитывать на лучшего друга, когда мне нужна помощь."
+    },
+    {
+      "id": "bb-g001",
       "kind": "Grammar",
       "block": 1,
-      "answers": [
-        "have known"
-      ],
-      "prompt": "I ___ her since 2020.",
-      "format": "Multiple choice",
-      "rule": "Use the present perfect for a state that began in the past and continues now.",
-      "options": [
-        "know",
-        "knew",
-        "have known"
-      ]
-    },
-    {
-      "id": "demo-g002",
-      "kind": "Grammar",
-      "block": 1,
-      "answers": [
-        "will stay",
-        "'ll stay"
-      ],
-      "prompt": "If it rains tomorrow, we ___ (stay) home.",
-      "format": "Complete the sentence",
-      "rule": "Use will + base verb in the result clause of the first conditional.",
-      "options": null
-    },
-    {
-      "id": "demo-g003",
-      "kind": "Grammar",
-      "block": 1,
-      "answers": [
-        "He doesn't like tea",
-        "He does not like tea"
-      ],
-      "prompt": "He doesn't likes tea.",
-      "format": "Correct the mistake",
-      "rule": "After does not, use the base form of the verb.",
-      "options": null
-    },
-    {
-      "id": "demo-g004",
-      "kind": "Grammar",
-      "block": 1,
-      "answers": [
-        "Where did she go?"
-      ],
-      "prompt": "Ask about the place. She went to Rome.",
+      "source": {
+        "deck": "g",
+        "slide": 2,
+        "number": 1
+      },
       "format": "Make a question",
-      "rule": "Use where + did + subject + base verb for a past simple question.",
-      "options": null
+      "instruction": "Ask about the words in brackets.",
+      "prompt": "Leo bought his headphones [last Friday].",
+      "answers": [
+        "When did Leo buy his headphones?"
+      ],
+      "key": "When did Leo buy his headphones?",
+      "rule": "Last Friday tells us when. Use when + did + subject + base verb."
     },
     {
-      "id": "demo-g005",
+      "id": "bb-g002",
       "kind": "Grammar",
       "block": 1,
-      "answers": [
-        "aren't they",
-        "are they not"
-      ],
-      "prompt": "They are ready, ___?",
-      "format": "Complete the tag",
-      "rule": "A positive statement with are takes a negative tag with the same subject pronoun.",
-      "options": null
-    },
-    {
-      "id": "demo-g006",
-      "kind": "Grammar",
-      "block": 1,
-      "answers": [
-        "swimming"
-      ],
-      "prompt": "I enjoy ___ (swim).",
-      "format": "Gerund or infinitive",
-      "rule": "Enjoy takes a verb ending in -ing.",
-      "options": null
-    },
-    {
-      "id": "demo-g007",
-      "kind": "Grammar",
-      "block": 1,
-      "answers": [
-        "heavier"
-      ],
-      "prompt": "This bag is ___ than mine.",
+      "source": {
+        "deck": "g",
+        "slide": 3,
+        "number": 2
+      },
       "format": "Multiple choice",
-      "rule": "For adjectives ending in consonant + y, change y to i and add -er.",
+      "instruction": "Choose the correct form.",
+      "prompt": "By 6 p.m., he had written / had been writing all five emails. They were ready to send.",
+      "answers": [
+        "had written"
+      ],
+      "key": "had written — all five were complete.",
+      "rule": "The past perfect simple emphasises the completed result before a past deadline.",
       "options": [
-        "heavy",
-        "heavier",
-        "heaviest"
+        "had written",
+        "had been writing"
       ]
     },
     {
-      "id": "demo-g008",
+      "id": "bb-g003",
       "kind": "Grammar",
       "block": 1,
+      "source": {
+        "deck": "g",
+        "slide": 4,
+        "number": 3
+      },
+      "format": "Complete the tag",
+      "instruction": "Complete the tag.",
+      "prompt": "He never gives up, ______?",
       "answers": [
-        "was reading"
+        "does he?"
       ],
-      "prompt": "At eight last night I ___ (read). Use the past continuous.",
-      "format": "Complete the sentence",
-      "rule": "Use was or were + the -ing form for an action in progress at a past time.",
-      "options": null
+      "key": "does he?",
+      "rule": "Never makes the statement negative, so use a positive present simple tag with does."
     },
     {
-      "id": "demo-g009",
+      "id": "bb-g004",
       "kind": "Grammar",
       "block": 1,
-      "answers": [
-        "to leave"
-      ],
-      "prompt": "We decided ___ (leave) early.",
+      "source": {
+        "deck": "g",
+        "slide": 5,
+        "number": 4
+      },
       "format": "Gerund or infinitive",
-      "rule": "Decide takes the infinitive with to.",
-      "options": null
+      "instruction": "Choose the correct form in both sentences.",
+      "prompt": "1. Try to restart / restarting your phone. It might help.\n2. I tried to lift / lifting the box, but it was too heavy.",
+      "answers": [
+        "restarting / to lift"
+      ],
+      "key": "1. restarting — test a possible solution.\n2. to lift — attempt something difficult.",
+      "rule": "Try + -ing tests a solution. Try + to-infinitive describes an effort.",
+      "options": [
+        "to restart / to lift",
+        "to restart / lifting",
+        "restarting / to lift",
+        "restarting / lifting"
+      ]
     },
     {
-      "id": "demo-g010",
+      "id": "bb-g005",
       "kind": "Grammar",
       "block": 1,
+      "source": {
+        "deck": "g",
+        "slide": 6,
+        "number": 5
+      },
+      "format": "Multiple choice",
+      "instruction": "Choose the correct form.",
+      "prompt": "When the lesson ended, I realised that I left / had left my phone at home before school.",
       "answers": [
-        "You must wear a helmet."
+        "had left"
       ],
-      "prompt": "You must to wear a helmet.",
+      "key": "had left — it happened before the realisation.",
+      "rule": "Use the past perfect for the earlier of two past actions.",
+      "options": [
+        "left",
+        "had left"
+      ]
+    },
+    {
+      "id": "bb-g006",
+      "kind": "Grammar",
+      "block": 1,
+      "source": {
+        "deck": "g",
+        "slide": 7,
+        "number": 6
+      },
+      "format": "Multiple choice",
+      "instruction": "Choose the correct form.",
+      "prompt": "I lost / have lost my keys yesterday.",
+      "answers": [
+        "lost"
+      ],
+      "key": "lost — a finished time in the past.",
+      "rule": "Yesterday is a finished past time, so use the past simple.",
+      "options": [
+        "lost",
+        "have lost"
+      ]
+    },
+    {
+      "id": "bb-g007",
+      "kind": "Grammar",
+      "block": 1,
+      "source": {
+        "deck": "g",
+        "slide": 8,
+        "number": 7
+      },
+      "format": "Complete the tag",
+      "instruction": "Complete the tag.",
+      "prompt": "Let’s take a break, ______?",
+      "answers": [
+        "shall we?"
+      ],
+      "key": "shall we?",
+      "rule": "Suggestions with let’s take the tag shall we?"
+    },
+    {
+      "id": "bb-g008",
+      "kind": "Grammar",
+      "block": 1,
+      "source": {
+        "deck": "g",
+        "slide": 9,
+        "number": 8
+      },
+      "format": "Gerund or infinitive",
+      "instruction": "Choose the correct form in both sentences.",
+      "prompt": "1. I stopped to play / playing video games. I don’t play now.\n2. I stopped to buy / buying a drink on my way home.",
+      "answers": [
+        "playing / to buy"
+      ],
+      "key": "1. playing — quit the activity.\n2. to buy — pause another activity in order to buy it.",
+      "rule": "Stop + -ing means quit. Stop + to-infinitive gives the reason for pausing.",
+      "options": [
+        "to play / to buy",
+        "to play / buying",
+        "playing / to buy",
+        "playing / buying"
+      ]
+    },
+    {
+      "id": "bb-g009",
+      "kind": "Grammar",
+      "block": 1,
+      "source": {
+        "deck": "g",
+        "slide": 10,
+        "number": 9
+      },
+      "format": "Complete the sentence",
+      "instruction": "Complete the sentence. Focus on the duration.",
+      "prompt": "His eyes were tired. He ______ (edit) videos for three hours before he took a break.",
+      "answers": [
+        "had been editing"
+      ],
+      "key": "had been editing",
+      "rule": "Use had been + -ing to stress duration before a past event."
+    },
+    {
+      "id": "bb-g010",
+      "kind": "Grammar",
+      "block": 1,
+      "source": {
+        "deck": "g",
+        "slide": 11,
+        "number": 10
+      },
+      "format": "Complete the sentence",
+      "instruction": "Complete the sentences. Use the verbs in brackets.",
+      "prompt": "I couldn’t enter the building because I ______ (leave) my key at home.",
+      "answers": [
+        "had left"
+      ],
+      "key": "had left",
+      "rule": "Leaving the key happened before the failed attempt to enter. Use the past perfect."
+    },
+    {
+      "id": "bb-g011",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 12,
+        "number": 11
+      },
+      "format": "Make a question",
+      "instruction": "Make a yes/no question.",
+      "prompt": "Mia has already finished her project.",
+      "answers": [
+        "Has Mia already finished her project?"
+      ],
+      "key": "Has Mia already finished her project?",
+      "rule": "Put has before Mia to make a present perfect question."
+    },
+    {
+      "id": "bb-g012",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 13,
+        "number": 12
+      },
+      "format": "Complete the sentence",
+      "instruction": "Complete the sentence.",
+      "prompt": "I ______ (not finish) the book yet.",
+      "answers": [
+        "haven’t finished",
+        "have not finished",
+        "I haven’t finished the book yet."
+      ],
+      "key": "haven’t finished",
+      "rule": "Use have not + past participle with yet for an unfinished task up to now."
+    },
+    {
+      "id": "bb-g013",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 14,
+        "number": 13
+      },
+      "format": "Complete the sentence",
+      "instruction": "Complete the sentences. Use the verbs in brackets.",
+      "prompt": "He ______ (feel) nervous because he ______ never ______ (speak) on stage before.",
+      "answers": [
+        "felt / had never spoken",
+        "felt / had / spoken"
+      ],
+      "key": "felt / had never spoken",
+      "rule": "Use the past simple for the feeling and the past perfect for the earlier lack of experience.",
+      "fields": 3
+    },
+    {
+      "id": "bb-g014",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 15,
+        "number": 14
+      },
+      "format": "Gerund or infinitive",
+      "instruction": "Choose the correct form in both sentences.",
+      "prompt": "1. I forgot to send / sending the file, so it never arrived.\n2. I’ll never forget to see / seeing the ocean for the first time.",
+      "answers": [
+        "to send / seeing"
+      ],
+      "key": "1. to send — fail to do a task.\n2. seeing — retain a memory.",
+      "rule": "Forget + to-infinitive means miss a task. Forget + -ing refers to a memory.",
+      "options": [
+        "to send / to see",
+        "to send / seeing",
+        "sending / to see",
+        "sending / seeing"
+      ]
+    },
+    {
+      "id": "bb-g015",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 16,
+        "number": 15
+      },
+      "format": "Make a question",
+      "instruction": "Ask about the object.",
+      "prompt": "Emma invited [Leo] to the exhibition.",
+      "answers": [
+        "Who did Emma invite to the exhibition?",
+        "Whom did Emma invite to the exhibition?"
+      ],
+      "key": "Who did Emma invite to the exhibition?",
+      "rule": "Leo is the object. Use who + did + subject + base verb."
+    },
+    {
+      "id": "bb-g016",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 17,
+        "number": 16
+      },
       "format": "Correct the mistake",
-      "rule": "Use the base verb without to after must.",
-      "options": null
+      "instruction": "Correct the mistake.",
+      "prompt": "Have you seen the exhibition last Saturday?",
+      "answers": [
+        "Did you see the exhibition last Saturday?"
+      ],
+      "key": "Did you see the exhibition last Saturday?",
+      "rule": "Last Saturday is a finished time. Use did + subject + base verb."
+    },
+    {
+      "id": "bb-g017",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 18,
+        "number": 17
+      },
+      "format": "Complete the tag",
+      "instruction": "Complete the tag.",
+      "prompt": "Nobody answered the question, ______?",
+      "answers": [
+        "did they?"
+      ],
+      "key": "did they?",
+      "rule": "Nobody is negative. Use a positive past simple tag with singular they."
+    },
+    {
+      "id": "bb-g018",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 19,
+        "number": 18
+      },
+      "format": "Complete the sentence",
+      "instruction": "Complete the sentence. Focus on the ongoing activity.",
+      "prompt": "When the bus finally arrived, we ______ (wait) for forty minutes.",
+      "answers": [
+        "had been waiting"
+      ],
+      "key": "had been waiting",
+      "rule": "The past perfect continuous shows how long the activity had lasted when the bus arrived."
+    },
+    {
+      "id": "bb-g019",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 20,
+        "number": 19
+      },
+      "format": "Gerund or infinitive",
+      "instruction": "Choose the correct form in both sentences.",
+      "prompt": "1. I regret to tell / telling you that the trip is cancelled.\n2. I regret to say / saying those rude things yesterday.",
+      "answers": [
+        "to tell / saying"
+      ],
+      "key": "1. to tell — introduce bad news.\n2. saying — feel sorry about a past action.",
+      "rule": "Regret + to-infinitive introduces bad news. Regret + -ing expresses sorrow about a past action.",
+      "options": [
+        "to tell / to say",
+        "to tell / saying",
+        "telling / to say",
+        "telling / saying"
+      ]
+    },
+    {
+      "id": "bb-g020",
+      "kind": "Grammar",
+      "block": 2,
+      "source": {
+        "deck": "g",
+        "slide": 21,
+        "number": 20
+      },
+      "format": "Make a question",
+      "instruction": "Ask about the subject.",
+      "prompt": "[Emma] designed the new logo.",
+      "answers": [
+        "Who designed the new logo?"
+      ],
+      "key": "Who designed the new logo?",
+      "rule": "Who replaces the subject, so keep the past verb without did."
+    },
+    {
+      "id": "bb-g021",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 22,
+        "number": 21
+      },
+      "format": "Complete the sentence",
+      "instruction": "Complete the sentences. Use the verbs in brackets.",
+      "prompt": "The film ______ (finish) at 9. We ______ (get) home at 10.",
+      "answers": [
+        "finished / got"
+      ],
+      "key": "finished / got — two past events in order.",
+      "rule": "Use the past simple for two completed actions in chronological order.",
+      "fields": 2
+    },
+    {
+      "id": "bb-g022",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 23,
+        "number": 22
+      },
+      "format": "Complete the sentence",
+      "instruction": "Complete the mini-dialogue.",
+      "prompt": "A: ______ you ever ______ (try) pottery?\nB: Yes, I ______ (try) it last summer.",
+      "answers": [
+        "Have / tried / tried"
+      ],
+      "key": "Have / tried / tried",
+      "rule": "Use the present perfect for life experience and the past simple with last summer.",
+      "fields": 3
+    },
+    {
+      "id": "bb-g023",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 24,
+        "number": 23
+      },
+      "format": "Multiple choice",
+      "instruction": "Choose the correct form.",
+      "prompt": "She was covered in paint because she had painted / had been painting the wall all morning. It was still unfinished.",
+      "answers": [
+        "had been painting"
+      ],
+      "key": "had been painting — activity in progress.",
+      "rule": "The wall was unfinished. The past perfect continuous focuses on the activity and its visible effect.",
+      "options": [
+        "had painted",
+        "had been painting"
+      ]
+    },
+    {
+      "id": "bb-g024",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 25,
+        "number": 24
+      },
+      "format": "Complete the tag",
+      "instruction": "Complete the tag.",
+      "prompt": "She doesn’t use TikTok, ______?",
+      "answers": [
+        "does she?"
+      ],
+      "key": "does she?",
+      "rule": "A negative present simple statement with doesn’t takes a positive does tag."
+    },
+    {
+      "id": "bb-g025",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 26,
+        "number": 25
+      },
+      "format": "Make a question",
+      "instruction": "Make a choice question.",
+      "prompt": "You prefer drawing or painting.",
+      "answers": [
+        "Do you prefer drawing or painting?"
+      ],
+      "key": "Do you prefer drawing or painting?",
+      "rule": "Start with do + subject + base verb and connect the alternatives with or."
+    },
+    {
+      "id": "bb-g026",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 27,
+        "number": 26
+      },
+      "format": "Multiple choice",
+      "instruction": "Choose the correct form.",
+      "prompt": "I can’t log in. I forgot / have forgotten my password. Use the form that links the past to now.",
+      "answers": [
+        "have forgotten"
+      ],
+      "key": "have forgotten",
+      "rule": "Use the present perfect for a past event with a present result.",
+      "options": [
+        "forgot",
+        "have forgotten"
+      ]
+    },
+    {
+      "id": "bb-g027",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 28,
+        "number": 27
+      },
+      "format": "Complete the sentence",
+      "instruction": "Complete the sentences. Use the verbs in brackets.",
+      "prompt": "By the time I ______ (arrive), the concert ______ already ______ (start).",
+      "answers": [
+        "arrived / had already started",
+        "arrived / had / started"
+      ],
+      "key": "arrived / had already started",
+      "rule": "Use the past simple for arrival and the past perfect for the earlier start.",
+      "fields": 3
+    },
+    {
+      "id": "bb-g028",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 29,
+        "number": 28
+      },
+      "format": "Complete the tag",
+      "instruction": "Complete the tag.",
+      "prompt": "There isn’t any time left, ______?",
+      "answers": [
+        "is there?"
+      ],
+      "key": "is there?",
+      "rule": "Keep there in the tag and change the negative verb to positive."
+    },
+    {
+      "id": "bb-g029",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 30,
+        "number": 29
+      },
+      "format": "Gerund or infinitive",
+      "instruction": "Choose the correct form in both sentences.",
+      "prompt": "1. Remember to lock / locking the door before you leave.\n2. I remember to meet / meeting you at the camp last year.",
+      "answers": [
+        "to lock / meeting"
+      ],
+      "key": "1. to lock — remember a task.\n2. meeting — recall a past event.",
+      "rule": "Remember + to-infinitive is about a task. Remember + -ing recalls an experience.",
+      "options": [
+        "to lock / to meet",
+        "to lock / meeting",
+        "locking / to meet",
+        "locking / meeting"
+      ]
+    },
+    {
+      "id": "bb-g030",
+      "kind": "Grammar",
+      "block": 3,
+      "source": {
+        "deck": "g",
+        "slide": 31,
+        "number": 30
+      },
+      "format": "Correct the mistake",
+      "instruction": "Correct the mistake.",
+      "prompt": "By the time the guests arrived, we already finished decorating.",
+      "answers": [
+        "By the time the guests arrived, we had already finished decorating.",
+        "By the time the guests arrived, we’d already finished decorating."
+      ],
+      "key": "By the time the guests arrived, we had already finished decorating.",
+      "rule": "The decorating was complete before the guests arrived. Use had + past participle."
+    },
+    {
+      "id": "bb-g031",
+      "kind": "Grammar",
+      "block": 4,
+      "source": {
+        "deck": "g",
+        "slide": 32,
+        "number": 31
+      },
+      "format": "Complete the tag",
+      "instruction": "Complete the tag.",
+      "prompt": "I’m next, ______?",
+      "answers": [
+        "aren’t I?",
+        "am I not?"
+      ],
+      "key": "aren’t I?",
+      "rule": "The usual negative tag after I am is aren’t I?"
+    },
+    {
+      "id": "bb-g032",
+      "kind": "Grammar",
+      "block": 4,
+      "source": {
+        "deck": "g",
+        "slide": 33,
+        "number": 32
+      },
+      "format": "Correct the mistake",
+      "instruction": "Correct the mistake.",
+      "prompt": "How often you go to the gym?",
+      "answers": [
+        "How often do you go to the gym?"
+      ],
+      "key": "How often do you go to the gym?",
+      "rule": "Put do before you after how often in a present simple question."
+    },
+    {
+      "id": "bb-g033",
+      "kind": "Grammar",
+      "block": 4,
+      "source": {
+        "deck": "g",
+        "slide": 34,
+        "number": 33
+      },
+      "format": "Complete the sentence",
+      "instruction": "Complete the sentence.",
+      "prompt": "We ______ (know) each other since primary school.",
+      "answers": [
+        "have known"
+      ],
+      "key": "have known",
+      "rule": "Know is a state verb. Use the present perfect simple with since for a continuing state."
+    },
+    {
+      "id": "bb-g034",
+      "kind": "Grammar",
+      "block": 4,
+      "source": {
+        "deck": "g",
+        "slide": 35,
+        "number": 34
+      },
+      "format": "Gerund or infinitive",
+      "instruction": "Choose the correct form in both sentences.",
+      "prompt": "1. I enjoy to draw / drawing portraits.\n2. I decided to join / joining an art club.",
+      "answers": [
+        "drawing / to join"
+      ],
+      "key": "1. drawing\n2. to join",
+      "rule": "Enjoy takes an -ing form. Decide takes a to-infinitive.",
+      "options": [
+        "to draw / to join",
+        "to draw / joining",
+        "drawing / to join",
+        "drawing / joining"
+      ]
+    },
+    {
+      "id": "bb-g035",
+      "kind": "Grammar",
+      "block": 4,
+      "source": {
+        "deck": "g",
+        "slide": 36,
+        "number": 35
+      },
+      "format": "Make a question",
+      "instruction": "Ask about the words in brackets.",
+      "prompt": "They are waiting [for their teacher].",
+      "answers": [
+        "Who are they waiting for?",
+        "For whom are they waiting?"
+      ],
+      "key": "Who are they waiting for?",
+      "rule": "Move are before the subject and keep for at the end of the question."
+    },
+    {
+      "id": "bb-g036",
+      "kind": "Grammar",
+      "block": 4,
+      "source": {
+        "deck": "g",
+        "slide": 37,
+        "number": 36
+      },
+      "format": "Gerund or infinitive",
+      "instruction": "Complete the sentences.",
+      "prompt": "1. He avoided ______ (answer) the question.\n2. We managed ______ (finish) on time.",
+      "answers": [
+        "answering / to finish"
+      ],
+      "key": "1. answering\n2. to finish",
+      "rule": "Avoid takes an -ing form. Manage takes a to-infinitive.",
+      "fields": 2
+    },
+    {
+      "id": "bb-g037",
+      "kind": "Grammar",
+      "block": 4,
+      "source": {
+        "deck": "g",
+        "slide": 38,
+        "number": 37
+      },
+      "format": "Complete the tag",
+      "instruction": "Complete the tag.",
+      "prompt": "They were late yesterday, ______?",
+      "answers": [
+        "weren’t they?",
+        "were not they?"
+      ],
+      "key": "weren’t they?",
+      "rule": "Repeat the past form of be in the negative with the same pronoun."
+    },
+    {
+      "id": "bb-g038",
+      "kind": "Grammar",
+      "block": 4,
+      "source": {
+        "deck": "g",
+        "slide": 39,
+        "number": 38
+      },
+      "format": "Gerund or infinitive",
+      "instruction": "Choose the correct form in both sentences.",
+      "prompt": "1. She suggested to watch / watching a documentary.\n2. He promised to help / helping us.",
+      "answers": [
+        "watching / to help"
+      ],
+      "key": "1. watching\n2. to help",
+      "rule": "Suggest takes an -ing form. Promise takes a to-infinitive.",
+      "options": [
+        "to watch / to help",
+        "to watch / helping",
+        "watching / to help",
+        "watching / helping"
+      ]
+    },
+    {
+      "id": "bb-g039",
+      "kind": "Grammar",
+      "block": 4,
+      "source": {
+        "deck": "g",
+        "slide": 40,
+        "number": 39
+      },
+      "format": "Complete the tag",
+      "instruction": "Complete the tag.",
+      "prompt": "You’ve seen this film, ______?",
+      "answers": [
+        "haven’t you?",
+        "have not you?"
+      ],
+      "key": "haven’t you?",
+      "rule": "You’ve means you have. Repeat the auxiliary have in the negative tag."
     }
   ]
 }
